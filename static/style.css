@@ -1,0 +1,84 @@
+/* 통장 종이와 창구 도장에서 가져온 색. 종이 / 볼펜 남색 / 인주 빨강 / 형광펜 / 줄 */
+:root {
+  --paper: #f0f4ee;
+  --sheet: #fbfcf9;
+  --ink: #1a2547;
+  --soft: #55607d;
+  --rule: #c6d3cb;
+  --seal: #c4322b;
+  --marker: #f6e45c;
+  --ok: #1d6b57;
+  --measure: 40rem;
+  --display: "Hahmlet", "Noto Serif KR", serif;
+  --text: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 1rem/1.7 var(--text); word-break: keep-all; overflow-wrap: anywhere;
+}
+a { color: inherit; text-decoration-color: var(--soft); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-color: var(--seal); }
+:focus-visible { outline: 2px solid var(--seal); outline-offset: 3px; }
+.wrap { max-width: 58rem; margin: 0 auto; padding: 0 1.25rem; }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
+.top .name { font: 600 1.05rem/1.2 var(--display); text-decoration: none; }
+.top nav { display: flex; gap: 1.1rem; font-size: .9rem; }
+main { padding: 2.5rem 0 4rem; }
+h1 { font: 600 clamp(1.75rem, 5.2vw, 3rem)/1.32 var(--display); letter-spacing: -.02em; margin: 0 0 1rem; max-width: 22em; }
+h1 .num { font-variant-numeric: tabular-nums; }
+h2 { font: 600 1.35rem/1.4 var(--display); letter-spacing: -.01em; margin: 3.5rem 0 .4rem; }
+h3 { font: 600 1.05rem/1.5 var(--text); margin: 0; }
+p { margin: 0 0 1rem; max-width: var(--measure); }
+.lead { font-size: 1.08rem; }
+.note { color: var(--soft); font-size: .92rem; }
+.stamp-date { color: var(--soft); font-size: .92rem; margin-bottom: 2rem; }
+
+/* 금액 넣는 줄 */
+.amount { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: 2rem 0 0; padding: .9rem 1rem; background: var(--sheet); border: 1px solid var(--rule); max-width: var(--measure); }
+.amount label { font-weight: 500; }
+.amount input { font: 500 1.05rem/1.2 var(--text); font-variant-numeric: tabular-nums; width: 8.5rem; padding: .45rem .6rem; border: 1px solid var(--ink); background: #fff; color: var(--ink); text-align: right; border-radius: 2px; }
+
+/* 대조표: 통장에 찍힌 줄처럼 한 건이 한 줄 */
+.ledger { list-style: none; margin: 1rem 0 0; padding: 0; background: var(--sheet); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.ledger > li { position: relative; padding: 1.35rem 1rem 1.2rem; border-bottom: 1px solid var(--rule); }
+.ledger > li:last-child { border-bottom: 0; }
+.who { color: var(--soft); font-size: .9rem; margin: .1rem 0 .7rem; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem 1rem; max-width: 26rem; margin: 0; }
+.pair dt { color: var(--soft); font-size: .85rem; }
+.pair dd { margin: 0; grid-row: 2; font: 600 1.9rem/1.2 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.said span { background: linear-gradient(transparent 52%, var(--marker) 52%, var(--marker) 92%, transparent 92%); padding: 0 .15em; margin-left: -.15em; }
+.gap { margin: .8rem 0 0; max-width: var(--measure); }
+.gap strong { font-weight: 600; }
+.seal { position: absolute; top: 1.1rem; right: 1rem; width: 3.4rem; height: 3.4rem; border: 2px solid var(--seal); border-radius: 50%; color: var(--seal); font: 700 .95rem/1 var(--display); display: grid; place-items: center; transform: rotate(-9deg); opacity: .88; }
+.ledger h3 { padding-right: 4.2rem; }
+details { margin-top: .7rem; max-width: var(--measure); }
+summary { cursor: pointer; font-size: .92rem; color: var(--soft); width: fit-content; }
+blockquote { margin: .6rem 0 0; padding: .1rem 0 .1rem .9rem; border-left: 2px solid var(--rule); font-size: .95rem; }
+.links { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin: .8rem 0 0; font-size: .92rem; }
+
+/* 표 */
+.scroll { overflow-x: auto; margin-top: 1rem; }
+table { border-collapse: collapse; width: 100%; background: var(--sheet); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); font-size: .95rem; }
+th, td { text-align: left; padding: .6rem .75rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 500; color: var(--soft); font-size: .85rem; white-space: nowrap; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.same { color: var(--ok); font-weight: 500; white-space: nowrap; }
+
+.plain { padding-left: 1.1rem; max-width: var(--measure); }
+.plain li { margin-bottom: .4rem; }
+.empty { background: var(--sheet); border: 1px solid var(--rule); padding: 1rem; max-width: var(--measure); }
+footer { border-top: 1px solid var(--rule); padding: 1.5rem 0 3rem; color: var(--soft); font-size: .9rem; }
+footer p { margin-bottom: .4rem; }
+
+@media (min-width: 46rem) {
+  main { padding-top: 4rem; }
+  .ledger > li { padding: 1.6rem 1.5rem 1.4rem; display: grid; grid-template-columns: minmax(0, 1fr) 19rem; column-gap: 2.5rem; }
+  .ledger > li > * { grid-column: 1; }
+  .ledger > li > .pair { grid-column: 2; grid-row: 1 / span 3; align-self: start; padding-right: 4.5rem; }
+  .seal { top: 1.4rem; right: 1.4rem; }
+  .ledger h3 { padding-right: 0; }
+}
+@media print { .amount, .top nav { display: none; } body { background: #fff; } }

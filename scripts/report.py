@@ -38,14 +38,24 @@ def main():
         q = json.loads(path.read_text(encoding="utf-8"))
         model_name = {m["model_id"]: m["name"] for m in q["models"]}
         known = [e["name"] for e in q.get("entities", [])] + list(disclosed_names.values())
+        slug_of = {e["name"]: e["slug"] for e in q.get("entities", [])}
         for r in q["responses"]:
             if r.get("status") != "ok":
                 continue
             names = known + [e["name"] for e in r.get("entities", [])]
+            seen = set()
             for c in claims_mod.extract(r.get("response_text"), names):
                 row = c.as_dict()
+                # 한 답변이 같은 문장에서 같은 은행의 같은 숫자를 두 번 적은 것(표의 기본·최고 칸이 같은 경우)은 한 건으로 센다.
+                same = (row["bank"], row["rate"], row["text"])
+                if same in seen:
+                    continue
+                seen.add(same)
                 row.update(question=q["question"]["text"], slug=q["question"]["slug"],
                            model=model_name.get(r["model_id"], r["model_id"]), measured_at=r.get("measured_at"))
+                row["model_id"] = r["model_id"]
+                row["bank_slug"] = slug_of.get(row["bank"])
+                row["bank_official"] = disclosed_names.get(row["bank_key"])
                 row["check"] = match.check(row, rows) if rows else None
                 out.append(row)
 
@@ -75,7 +85,9 @@ def main():
             p=(ck.get("product_name") or "-"), t=r["text"].replace("|", "/")[:120]))
     (ROOT / "reports").mkdir(exist_ok=True)
     (ROOT / "reports" / f"{week}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    (ROOT / "reports" / f"{week}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    doc = {"week": week, "disclosure_date": fin_dir.name if fin_dir else None,
+           "questions": [q for q in cfg["questions"] if q["slug"] in compared], "claims": out}
+    (ROOT / "reports" / f"{week}.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
     print("\n".join(lines[:40]))
 
 

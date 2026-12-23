@@ -1,0 +1,31 @@
+name: 사이트 올리기
+
+# 코드나 화면을 고쳤을 때 저장해 둔 자료로 사이트만 다시 만든다. API 는 부르지 않는다.
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ["scripts/**", "ratecheck/**", "static/**", "config.json", ".github/workflows/site.yml"]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency: pages
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tests
+      - run: python scripts/report.py > /dev/null
+      - run: python scripts/build_site.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4

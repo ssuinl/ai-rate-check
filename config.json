@@ -21,5 +21,10 @@
   "finlife_products": {
     "depositProductsSearch": "정기예금",
     "savingProductsSearch": "적금"
+  },
+  "site": {
+    "origin": "https://ssuinl.github.io",
+    "base": "/ai-rate-check/",
+    "name": "AI 금리 대조"
   }
 }
