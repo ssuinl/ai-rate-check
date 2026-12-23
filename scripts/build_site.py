@@ -2,6 +2,7 @@
 
 모든 내용이 첫 HTML 에 들어간다. 스크립트는 금액을 바꿨을 때 이자 차이를 다시 셈하는 데만 쓴다.
 """
+import hashlib
 import html
 import json
 import pathlib
@@ -25,6 +26,7 @@ PRODUCT_KO = {"deposit": "정기예금", "saving": "적금"}
 FIELD_KO = {"base": "기본금리", "max": "최고 우대금리"}
 
 e = html.escape
+OG = []  # 페이지마다 그릴 공유 그림. scripts/og.cjs 가 site/og-manifest.json 을 읽어 PNG 로 만든다.
 
 
 def href(path=""):
@@ -55,8 +57,18 @@ def genrank_bank(c):
     return f"{GENRANK}/c/{CFG['category']}", "GenRank.com 은행 순위 보기"
 
 
-def page(path, title, desc, body, week=None):
+def og_pair(c):
+    """대조 한 건을 공유 그림에 넣을 숫자 두 개로."""
+    ck = c["check"]
+    return {"label": product_label(c), "left_k": "AI가 말한 금리", "left_v": pct(c["rate"]),
+            "right_k": "공시 " + FIELD_KO[ck["field"]], "right_v": pct(ck["disclosed_rate"]),
+            "seal": "다름" if ck["verdict"] == "differ" else "같음"}
+
+
+def page(path, title, desc, body, week=None, og=None):
     canonical = SITE["origin"] + href(path)
+    og_file = "og/" + hashlib.sha1(path.encode("utf-8")).hexdigest()[:12] + ".png"
+    OG.append({"file": og_file, "headline": title.split(" | ")[0], "week": day(week) + " 주 측정" if week else "", **(og or {})})
     doc = f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -70,7 +82,9 @@ def page(path, title, desc, body, week=None):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{e(canonical)}">
-<meta property="og:image" content="{e(SITE['origin'] + href('og.png'))}">
+<meta property="og:image" content="{e(SITE['origin'] + href(og_file))}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -236,7 +250,7 @@ def week_body(rep, rows, names, is_latest):
         out += [f'<h2>맞춰 보지 못한 금리 {len(unchecked)}개</h2>',
                 '<p class="note">금융감독원 공시에는 은행이 고른 상품만 올라옵니다. 여기 있는 금리는 틀렸다는 뜻이 아니고, 견줄 공시를 찾지 못했다는 뜻입니다.</p>',
                 unchecked_table(unchecked)]
-    return "\n".join(out), (len(differ), checked)
+    return "\n".join(out), (len(differ), checked), (og_pair(differ[0]) if differ else None)
 
 
 def bank_page(bank, rs, claims, rep):
@@ -270,7 +284,20 @@ def bank_page(bank, rs, claims, rep):
                f'<a href="{FINLIFE}">금융감독원 공시에서 확인하기</a></p>')
     desc = (f"{bank}의 12개월 정기예금과 적금 공시 금리 {len(listed)}개와, AI 답변에 나온 {bank} 금리를 공시와 맞춰 본 결과입니다."
             if mine else f"{bank}의 12개월 정기예금과 적금 공시 금리 {len(listed)}개입니다. {day(rep['disclosure_date'])} 조회.")
-    return "\n".join(out), desc
+    if differ or same:
+        og = og_pair((differ or same)[0])
+    elif listed:
+        dep = next(((n, b) for p, n, b, m, d in listed if p == "deposit"), None)
+        sav = next(((n, b) for p, n, b, m, d in listed if p == "saving"), None)
+        og = {"label": "12개월 공시 기본금리가 가장 높은 상품"}
+        if dep:
+            og.update(left_k="정기예금", left_v=pct(dep[1]))
+        if sav:
+            og.update(right_k="적금", right_v=pct(sav[1]))
+    else:
+        og = {}
+    og["headline"] = f"{bank} 예적금 금리, 공시와 AI가 말한 숫자"
+    return "\n".join(out), desc, og
 
 
 def ai_page(model, claims, rep):
@@ -289,7 +316,7 @@ def ai_page(model, claims, rep):
     if not claims:
         out.append('<p class="empty">이 답변은 은행 이름만 들고 금리 숫자는 적지 않았습니다.</p>')
     out.append(f'<p class="links"><a href="{GENRANK}/c/{CFG["category"]}">GenRank.com에서 은행 추천 순위와 답변 원문 보기</a></p>')
-    return "\n".join(out), (len(differ), checked)
+    return "\n".join(out), (len(differ), checked), (og_pair((differ or same)[0]) if differ or same else None)
 
 
 METHOD = """<h1>금리를 맞춰 본 방법</h1>
@@ -336,25 +363,25 @@ def main():
         shutil.copy(f, OUT / f.name)
     urls = []
 
-    body, (n_diff, n_checked) = week_body(rep, rows, names, True)
+    body, (n_diff, n_checked), og = week_body(rep, rows, names, True)
     weeks_nav = ""
     if len(reps) > 1:
         weeks_nav = "<h2>지난 주 기록</h2><ul class='plain'>" + "".join(
             f"<li><a href='{href('week/' + r['week'] + '/')}'>{day(r['week'])} 주</a></li>" for r in reversed(reps[:-1])) + "</ul>"
     urls.append(page("", f"AI가 말한 예적금 금리 {n_checked}개 중 {n_diff}개가 공시와 다릅니다 | {SITE['name']}",
                      f"AI에게 금리 높은 은행을 물었을 때 답에 나온 금리를 금융감독원 공시와 맞춰 봤습니다. {day(week)} 주 답변 {n_checked}개 가운데 {n_diff}개가 공시와 달랐습니다.",
-                     body + weeks_nav, week))
+                     body + weeks_nav, week, og))
 
     for r in reps:
-        b, (d, c) = week_body(r, rows, names, False)
+        b, (d, c), og = week_body(r, rows, names, False)
         urls.append(page(f"week/{r['week']}/", f"{day(r['week'])} 주: AI가 말한 금리 {c}개 중 {d}개가 공시와 다름 | {SITE['name']}",
-                         f"{day(r['week'])} 주에 AI 6곳이 말한 예적금 금리를 {day(r['disclosure_date'])} 공시와 맞춰 본 기록입니다.", b, r["week"]))
+                         f"{day(r['week'])} 주에 AI 6곳이 말한 예적금 금리를 {day(r['disclosure_date'])} 공시와 맞춰 본 기록입니다.", b, r["week"], og))
 
     banks = sorted(names.values())
     mentioned = {c["bank_official"] for c in rep["claims"] if c.get("bank_official")}
     for bank in banks:
-        b, desc = bank_page(bank, rows[norm(bank)], rep["claims"], rep)
-        urls.append(page(f"bank/{bank}/", f"{bank} 예적금 금리: 공시와 AI가 말한 숫자 | {SITE['name']}", desc, b, week))
+        b, desc, og = bank_page(bank, rows[norm(bank)], rep["claims"], rep)
+        urls.append(page(f"bank/{bank}/", f"{bank} 예적금 금리: 공시와 AI가 말한 숫자 | {SITE['name']}", desc, b, week, og))
     li = lambda b: f"<li><a href='{href('bank/' + b + '/')}'>{e(b)}</a></li>"  # noqa: E731
     urls.append(page("bank/", f"은행별 공시 금리와 AI가 말한 금리 | {SITE['name']}",
                      f"은행과 저축은행 {len(banks)}곳의 12개월 예적금 공시 금리와, 이번 주 AI 답변에 나온 금리를 은행별로 봅니다.",
@@ -367,9 +394,9 @@ def main():
         models.setdefault(c["model"], []).append(c)
     rows_ai = ""
     for m in sorted(models):
-        b, (d, c) = ai_page(m, models[m], rep)
+        b, (d, c), og = ai_page(m, models[m], rep)
         urls.append(page(f"ai/{model_slug(m)}/", f"{m}가 말한 예적금 금리 {c}개 중 {d}개가 공시와 다름 | {SITE['name']}",
-                         f"{day(week)} 주에 {m}가 답한 예적금 금리를 금융감독원 공시와 맞춰 본 결과입니다.", b, week))
+                         f"{day(week)} 주에 {m}가 답한 예적금 금리를 금융감독원 공시와 맞춰 본 결과입니다.", b, week, og))
         rows_ai += f"<tr><td><a href='{href('ai/' + model_slug(m) + '/')}'>{e(m)}</a></td><td class='n'>{c - d}</td><td class='n'>{d}</td></tr>"
     urls.append(page("ai/", f"AI별로 본 금리 대조 | {SITE['name']}",
                      f"{day(week)} 주에 AI 서비스마다 말한 예적금 금리가 공시와 같았는지 건수로 봅니다.",
@@ -387,7 +414,8 @@ def main():
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{e(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
-    print(f"site/ 에 {len(urls)}쪽을 만들었습니다. 측정 주 {week}, 공시 {rep['disclosure_date']}.")
+    (OUT / "og-manifest.json").write_text(json.dumps(OG, ensure_ascii=False), encoding="utf-8")
+    print(f"site/ 에 {len(urls)}쪽을 만들었습니다. 측정 주 {week}, 공시 {rep['disclosure_date']}. 공유 그림은 node scripts/og.cjs 로 만듭니다.")
 
 
 if __name__ == "__main__":

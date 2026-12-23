@@ -27,6 +27,7 @@ python scripts/collect_genrank.py
 python scripts/collect_finlife.py
 python scripts/report.py
 python scripts/build_site.py
+node scripts/og.cjs          # 페이지별 공유 그림. playwright 가 있어야 합니다
 python -m unittest discover -s tests
 ```
 
