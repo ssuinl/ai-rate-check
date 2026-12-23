@@ -2,9 +2,24 @@
   "language": "ko",
   "category": "services-financial-banks",
   "questions": [
-    {"slug": "financial-banks-transactional-general", "note": "예적금 금리 높은 은행 추천해 줘"},
-    {"slug": "financial-banks-transactional-general-2", "note": "파킹통장 이자 많이 주는 은행 어디야?"}
+    {
+      "slug": "financial-banks-transactional-general",
+      "note": "예적금 금리 높은 은행 추천해 줘",
+      "compare": true
+    },
+    {
+      "slug": "financial-banks-transactional-general-2",
+      "note": "파킹통장 이자 많이 주는 은행 어디야?",
+      "compare": false,
+      "why_not": "금감원 공시는 정기예금과 적금만 다뤄 파킹통장 금리는 맞춰 볼 곳이 없다"
+    }
   ],
-  "finlife_groups": {"020000": "은행", "030300": "저축은행"},
-  "finlife_products": {"depositProductsSearch": "정기예금", "savingProductsSearch": "적금"}
+  "finlife_groups": {
+    "020000": "은행",
+    "030300": "저축은행"
+  },
+  "finlife_products": {
+    "depositProductsSearch": "정기예금",
+    "savingProductsSearch": "적금"
+  }
 }
