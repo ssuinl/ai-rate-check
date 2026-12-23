@@ -43,6 +43,14 @@ jobs:
           git push
       - name: 사이트 만들기
         run: python scripts/build_site.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 공유 그림 만들기
+        run: |
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+          node scripts/og.cjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
