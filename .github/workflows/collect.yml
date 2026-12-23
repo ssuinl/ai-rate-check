@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency: collect
 
@@ -39,3 +41,10 @@ jobs:
           git add data reports
           git diff --cached --quiet || git commit -m "data: 금리 대조 결과 갱신"
           git push
+      - name: 사이트 만들기
+        run: python scripts/build_site.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: 사이트 올리기
+        uses: actions/deploy-pages@v4
