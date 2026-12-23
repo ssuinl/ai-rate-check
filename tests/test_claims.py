@@ -56,7 +56,8 @@ class Match(unittest.TestCase):
         self.rows, _ = match.index(self.FILES)
 
     def claim(self, **kw):
-        base = {"bank": "SC제일은행", "bank_key": norm("SC제일은행"), "rate": 4.25, "kind": "max", "product": "deposit", "months": 12}
+        base = {"bank": "SC제일은행", "bank_key": norm("SC제일은행"), "rate": 4.25, "kind": "max", "product": "deposit",
+                "months": 12, "text": "SC제일은행 시험예금은 최고 연 4.25%입니다"}
         return {**base, **kw}
 
     def test_same_rate_matches(self):
@@ -72,6 +73,17 @@ class Match(unittest.TestCase):
     def test_term_narrows(self):
         self.assertEqual(match.check(self.claim(rate=3.7, months=12), self.rows)["verdict"], "differ")
         self.assertEqual(match.check(self.claim(rate=3.7, months=6), self.rows)["verdict"], "match")
+
+    def test_product_named_differently_in_text_is_found(self):
+        self.assertEqual(match.squash("JB 1·2·3 정기예금"), match.squash("JB 123 정기예금\n (만기일시지급식)"))
+
+    def test_unlisted_product_is_not_called_wrong(self):
+        r = match.check(self.claim(rate=4.4, text="SC제일은행 첫거래우대예금은 최고 연 4.40%입니다"), self.rows)
+        self.assertEqual(r["verdict"], "not_listed")
+
+    def test_unnamed_product_matches_any_rate_of_the_bank(self):
+        r = match.check(self.claim(text="SC제일은행이 연 4.25%로 가장 높았습니다"), self.rows)
+        self.assertEqual(r["verdict"], "match")
 
     def test_unknown_bank_missing_bank_and_parking(self):
         self.assertEqual(match.check(self.claim(bank_key=norm("하나증권")), self.rows)["verdict"], "no_disclosure")

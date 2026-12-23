@@ -11,8 +11,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from ratecheck import claims as claims_mod, match  # noqa: E402
 
-LABEL = {"match": "공시와 같음", "differ": "공시와 다름", "no_disclosure": "공시에 은행 없음",
-         "no_bank": "은행을 못 짚음", "out_of_scope": "공시 범위 밖(파킹통장)"}
+LABEL = {"match": "공시와 같음", "differ": "같은 상품인데 공시와 다름", "not_listed": "공시 목록에서 상품을 못 찾음",
+         "no_disclosure": "공시에 은행 없음", "no_bank": "은행을 못 짚음", "out_of_scope": "공시 범위 밖(파킹통장)"}
 
 
 def latest(folder):
@@ -29,8 +29,12 @@ def main():
     if fin_dir:
         rows, disclosed_names = match.index(json.loads(p.read_text(encoding="utf-8")) for p in sorted(fin_dir.glob("*.json")))
 
+    cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    compared = {q["slug"] for q in cfg["questions"] if q.get("compare", True)}
     out = []
     for path in sorted(week_dir.glob("*.json")):
+        if path.stem not in compared:
+            continue  # 공시가 다루지 않는 질문은 받아 두기만 하고 맞추지 않는다
         q = json.loads(path.read_text(encoding="utf-8"))
         model_name = {m["model_id"]: m["name"] for m in q["models"]}
         known = [e["name"] for e in q.get("entities", [])] + list(disclosed_names.values())
@@ -54,9 +58,12 @@ def main():
         tally = Counter(r["check"]["verdict"] for r in out)
         lines += ["| 판정 | 건수 |", "|---|---|"] + [f"| {LABEL[k]} | {tally.get(k, 0)} |" for k in LABEL] + [""]
         by_model = Counter((r["model"], r["check"]["verdict"]) for r in out)
-        lines += ["| AI | 같음 | 다름 |", "|---|---|---|"]
+        same, diff = tally.get("match", 0), tally.get("differ", 0)
+        if same + diff:
+            lines += [f"공시와 맞춰 볼 수 있었던 {same + diff}건 가운데 {diff}건이 공시와 달랐습니다.", ""]
+        lines += ["| AI | 같음 | 다름 | 상품 못 찾음 |", "|---|---|---|---|"]
         for m in sorted({r["model"] for r in out}):
-            lines.append(f"| {m} | {by_model.get((m, 'match'), 0)} | {by_model.get((m, 'differ'), 0)} |")
+            lines.append(f"| {m} | {by_model.get((m, 'match'), 0)} | {by_model.get((m, 'differ'), 0)} | {by_model.get((m, 'not_listed'), 0)} |")
         unmatched = sorted({r["bank"] for r in out if r["check"]["verdict"] == "no_disclosure"})
         lines += ["", "공시에서 못 찾은 은행 이름(이름 표기를 맞춰야 할 수 있음): " + (", ".join(unmatched) or "없음"), ""]
     lines += ["| AI | 은행 | 말한 금리 | 종류 | 판정 | 가까운 공시 금리 | 공시 상품 | 문장 |", "|---|---|---|---|---|---|---|---|"]
