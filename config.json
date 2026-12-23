@@ -1,0 +1,10 @@
+{
+  "language": "ko",
+  "category": "services-financial-banks",
+  "questions": [
+    {"slug": "financial-banks-transactional-general", "note": "예적금 금리 높은 은행 추천해 줘"},
+    {"slug": "financial-banks-transactional-general-2", "note": "파킹통장 이자 많이 주는 은행 어디야?"}
+  ],
+  "finlife_groups": {"020000": "은행", "030300": "저축은행"},
+  "finlife_products": {"depositProductsSearch": "정기예금", "savingProductsSearch": "적금"}
+}
