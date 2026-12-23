@@ -167,9 +167,16 @@ def differ_item(c, with_bank_link=True):
 </li>"""
 
 
+def genrank_cell(c, label):
+    """표 안의 은행 이름. GenRank.com 의 그 은행 페이지로 간다."""
+    if not c.get("bank_slug"):
+        return e(label)
+    return f"<a href='{GENRANK}/e/{urllib.parse.quote(c['bank_slug'])}' title='GenRank.com에서 {e(c['bank'])} 보기'>{e(label)}</a>"
+
+
 def same_table(claims):
     rows = "".join(
-        f"<tr><td>{e(product_label(c))}</td><td class='n'>{pct(c['rate'])}</td>"
+        f"<tr><td>{genrank_cell(c, product_label(c))}</td><td class='n'>{pct(c['rate'])}</td>"
         f"<td>{e(c['model'])}</td><td class='same'>공시와 같음</td></tr>" for c in claims)
     return (f'<div class="scroll"><table><thead><tr><th>은행과 상품</th><th class="n">AI가 말한 금리</th>'
             f'<th>말한 AI</th><th>대조</th></tr></thead><tbody>{rows}</tbody></table></div>')
@@ -179,7 +186,7 @@ def unchecked_table(claims):
     why = {"not_listed": "공시 목록에서 이 상품을 찾지 못함", "no_disclosure": "은행·저축은행 공시에 없는 곳",
            "no_bank": "어느 은행의 금리인지 문장에 없음"}
     rows = "".join(
-        f"<tr><td>{e(c['bank'] or '은행 이름 없음')}</td><td class='n'>{pct(c['rate'])}</td>"
+        f"<tr><td>{genrank_cell(c, c['bank'] or '은행 이름 없음')}</td><td class='n'>{pct(c['rate'])}</td>"
         f"<td>{e(c['model'])}</td><td>{why[c['check']['verdict']]}</td></tr>" for c in claims)
     return (f'<div class="scroll"><table><thead><tr><th>은행</th><th class="n">AI가 말한 금리</th>'
             f'<th>말한 AI</th><th>맞춰 보지 못한 까닭</th></tr></thead><tbody>{rows}</tbody></table></div>')
