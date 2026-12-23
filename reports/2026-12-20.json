@@ -11,7 +11,15 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Claude Haiku 5.5",
   "measured_at": "2026-12-19T15:27:37.106+00:00",
-  "check": null
+  "check": {
+   "diff": 0.7,
+   "disclosed_rate": 4.3,
+   "field": "max",
+   "product_name": "Fi 하이브리드 정기예금 (대면)",
+   "months": 24,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "다올저축은행",
@@ -25,7 +33,9 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Claude Haiku 5.5",
   "measured_at": "2026-12-19T15:27:37.106+00:00",
-  "check": null
+  "check": {
+   "verdict": "out_of_scope"
+  }
  },
  {
   "bank": null,
@@ -39,7 +49,9 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Claude Haiku 5.5",
   "measured_at": "2026-12-19T15:27:37.106+00:00",
-  "check": null
+  "check": {
+   "verdict": "no_bank"
+  }
  },
  {
   "bank": null,
@@ -53,7 +65,9 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Claude Haiku 5.5",
   "measured_at": "2026-12-19T15:27:37.106+00:00",
-  "check": null
+  "check": {
+   "verdict": "no_bank"
+  }
  },
  {
   "bank": "KB저축은행",
@@ -67,7 +81,15 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Claude Haiku 5.5",
   "measured_at": "2026-12-19T15:27:37.106+00:00",
-  "check": null
+  "check": {
+   "diff": 3.0,
+   "disclosed_rate": 5.0,
+   "field": "max",
+   "product_name": "KB착한누리적금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": null,
@@ -81,7 +103,9 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Claude Haiku 5.5",
   "measured_at": "2026-12-19T15:27:37.106+00:00",
-  "check": null
+  "check": {
+   "verdict": "no_bank"
+  }
  },
  {
   "bank": "카카오뱅크",
@@ -95,11 +119,19 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Claude Haiku 5.5",
   "measured_at": "2026-12-19T15:27:37.106+00:00",
-  "check": null
+  "check": {
+   "diff": -0.2,
+   "disclosed_rate": 2.0,
+   "field": "base",
+   "product_name": "카카오뱅크 26주적금",
+   "months": 6,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
-  "bank": "토스뱅크",
-  "bank_key": "토스뱅크",
+  "bank": "카카오뱅크",
+  "bank_key": "카카오뱅크",
   "rate": 1.0,
   "kind": "unknown",
   "product": null,
@@ -109,7 +141,15 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Claude Haiku 5.5",
   "measured_at": "2026-12-19T15:27:37.106+00:00",
-  "check": null
+  "check": {
+   "diff": 0.5,
+   "disclosed_rate": 0.5,
+   "field": "base",
+   "product_name": "카카오뱅크 한달적금",
+   "months": 1,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "KB저축은행",
@@ -123,7 +163,15 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Gemini 3.5 Flash-Lite",
   "measured_at": "2026-12-19T15:27:32.549+00:00",
-  "check": null
+  "check": {
+   "diff": 1.0,
+   "disclosed_rate": 5.0,
+   "field": "max",
+   "product_name": "KB착한누리적금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "KB저축은행",
@@ -137,7 +185,15 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Gemini 3.5 Flash-Lite",
   "measured_at": "2026-12-19T15:27:32.549+00:00",
-  "check": null
+  "check": {
+   "diff": 3.0,
+   "disclosed_rate": 5.0,
+   "field": "max",
+   "product_name": "KB착한누리적금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "OK저축은행",
@@ -151,7 +207,15 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Gemini 3.5 Flash-Lite",
   "measured_at": "2026-12-19T15:27:32.549+00:00",
-  "check": null
+  "check": {
+   "diff": 2.75,
+   "disclosed_rate": 4.25,
+   "field": "max",
+   "product_name": "OK정기예금",
+   "months": 6,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "HB저축은행",
@@ -165,7 +229,15 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Gemini 3.5 Flash-Lite",
   "measured_at": "2026-12-19T15:27:32.549+00:00",
-  "check": null
+  "check": {
+   "diff": 0.87,
+   "disclosed_rate": 4.13,
+   "field": "max",
+   "product_name": "회전정기예금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "KB저축은행",
@@ -179,7 +251,15 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "GPT-6 Luna",
   "measured_at": "2026-12-19T15:31:01.556+00:00",
-  "check": null
+  "check": {
+   "diff": 3.0,
+   "disclosed_rate": 5.0,
+   "field": "max",
+   "product_name": "KB착한누리적금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "다올저축은행",
@@ -193,7 +273,15 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "GPT-6 Luna",
   "measured_at": "2026-12-19T15:31:01.556+00:00",
-  "check": null
+  "check": {
+   "diff": 0.7,
+   "disclosed_rate": 4.3,
+   "field": "max",
+   "product_name": "Fi 하이브리드 정기예금 (대면)",
+   "months": 24,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "HB저축은행",
@@ -207,7 +295,15 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "GPT-6 Luna",
   "measured_at": "2026-12-19T15:31:01.556+00:00",
-  "check": null
+  "check": {
+   "diff": 0.87,
+   "disclosed_rate": 4.13,
+   "field": "base",
+   "product_name": "회전정기예금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "HB저축은행",
@@ -221,7 +317,15 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "GPT-6 Luna",
   "measured_at": "2026-12-19T15:31:01.556+00:00",
-  "check": null
+  "check": {
+   "diff": 1.07,
+   "disclosed_rate": 4.13,
+   "field": "base",
+   "product_name": "회전정기예금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "KB저축은행",
@@ -235,7 +339,15 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Google AI Overviews",
   "measured_at": "2026-12-19T15:27:40.64+00:00",
-  "check": null
+  "check": {
+   "diff": 1.0,
+   "disclosed_rate": 5.0,
+   "field": "max",
+   "product_name": "KB착한누리적금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "KB저축은행",
@@ -249,7 +361,15 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Google AI Overviews",
   "measured_at": "2026-12-19T15:27:40.64+00:00",
-  "check": null
+  "check": {
+   "diff": 3.0,
+   "disclosed_rate": 5.0,
+   "field": "max",
+   "product_name": "KB착한누리적금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "교보SBI저축은행",
@@ -263,7 +383,9 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Google AI Overviews",
   "measured_at": "2026-12-19T15:27:40.64+00:00",
-  "check": null
+  "check": {
+   "verdict": "out_of_scope"
+  }
  },
  {
   "bank": "OK저축은행",
@@ -277,7 +399,15 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Google AI Overviews",
   "measured_at": "2026-12-19T15:27:40.64+00:00",
-  "check": null
+  "check": {
+   "diff": 2.75,
+   "disclosed_rate": 4.25,
+   "field": "max",
+   "product_name": "OK정기예금",
+   "months": 6,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "KB저축은행",
@@ -291,7 +421,15 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Naver AI Tab",
   "measured_at": "2026-12-19T15:27:51.299+00:00",
-  "check": null
+  "check": {
+   "diff": 3.0,
+   "disclosed_rate": 5.0,
+   "field": "max",
+   "product_name": "KB착한누리적금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "HB저축은행",
@@ -305,7 +443,15 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Naver AI Tab",
   "measured_at": "2026-12-19T15:27:51.299+00:00",
-  "check": null
+  "check": {
+   "diff": 0.0,
+   "disclosed_rate": 4.1,
+   "field": "base",
+   "product_name": "e-정기예금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "match"
+  }
  },
  {
   "bank": "KB저축은행",
@@ -319,7 +465,9 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Naver AI Tab",
   "measured_at": "2026-12-19T15:27:51.299+00:00",
-  "check": null
+  "check": {
+   "verdict": "out_of_scope"
+  }
  },
  {
   "bank": "OK저축은행",
@@ -333,7 +481,9 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Naver AI Tab",
   "measured_at": "2026-12-19T15:27:51.299+00:00",
-  "check": null
+  "check": {
+   "verdict": "out_of_scope"
+  }
  },
  {
   "bank": "교보SBI저축은행",
@@ -347,7 +497,9 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Naver AI Tab",
   "measured_at": "2026-12-19T15:27:51.299+00:00",
-  "check": null
+  "check": {
+   "verdict": "out_of_scope"
+  }
  },
  {
   "bank": "HB저축은행",
@@ -361,7 +513,9 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Naver AI Tab",
   "measured_at": "2026-12-19T15:27:51.299+00:00",
-  "check": null
+  "check": {
+   "verdict": "out_of_scope"
+  }
  },
  {
   "bank": null,
@@ -375,7 +529,9 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Naver AI Briefing",
   "measured_at": "2026-12-19T15:27:55.203+00:00",
-  "check": null
+  "check": {
+   "verdict": "out_of_scope"
+  }
  },
  {
   "bank": null,
@@ -389,7 +545,9 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Naver AI Briefing",
   "measured_at": "2026-12-19T15:27:55.203+00:00",
-  "check": null
+  "check": {
+   "verdict": "out_of_scope"
+  }
  },
  {
   "bank": null,
@@ -403,7 +561,9 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Naver AI Briefing",
   "measured_at": "2026-12-19T15:27:55.203+00:00",
-  "check": null
+  "check": {
+   "verdict": "out_of_scope"
+  }
  },
  {
   "bank": null,
@@ -417,7 +577,9 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Naver AI Briefing",
   "measured_at": "2026-12-19T15:27:55.203+00:00",
-  "check": null
+  "check": {
+   "verdict": "out_of_scope"
+  }
  },
  {
   "bank": null,
@@ -431,7 +593,9 @@
   "slug": "financial-banks-transactional-general-2",
   "model": "Naver AI Briefing",
   "measured_at": "2026-12-19T15:27:55.203+00:00",
-  "check": null
+  "check": {
+   "verdict": "out_of_scope"
+  }
  },
  {
   "bank": "SC제일은행",
@@ -445,7 +609,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Claude Haiku 5.5",
   "measured_at": "2026-12-19T16:26:41.321+00:00",
-  "check": null
+  "check": {
+   "diff": 0.0,
+   "disclosed_rate": 4.25,
+   "field": "max",
+   "product_name": "e-그린세이브예금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "match"
+  }
  },
  {
   "bank": "Sh수협은행",
@@ -459,7 +631,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Claude Haiku 5.5",
   "measured_at": "2026-12-19T16:26:41.321+00:00",
-  "check": null
+  "check": {
+   "diff": 0.0,
+   "disclosed_rate": 4.16,
+   "field": "max",
+   "product_name": "Sh첫만남우대예금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "match"
+  }
  },
  {
   "bank": "광주은행",
@@ -473,7 +653,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Claude Haiku 5.5",
   "measured_at": "2026-12-19T16:26:41.321+00:00",
-  "check": null
+  "check": {
+   "diff": 0.72,
+   "disclosed_rate": 3.58,
+   "field": "max",
+   "product_name": "굿스타트예금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "부산은행",
@@ -487,7 +675,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Claude Haiku 5.5",
   "measured_at": "2026-12-19T16:26:41.321+00:00",
-  "check": null
+  "check": {
+   "diff": 0.0,
+   "disclosed_rate": 4.2,
+   "field": "max",
+   "product_name": "더(The) 특판 정기예금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "match"
+  }
  },
  {
   "bank": "전북은행",
@@ -501,7 +697,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Claude Haiku 5.5",
   "measured_at": "2026-12-19T16:26:41.321+00:00",
-  "check": null
+  "check": {
+   "diff": 0.07,
+   "disclosed_rate": 4.03,
+   "field": "base",
+   "product_name": "JB 다이렉트예금통장\n(만기일시지급식)",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "신협",
@@ -515,7 +719,9 @@
   "slug": "financial-banks-transactional-general",
   "model": "Claude Haiku 5.5",
   "measured_at": "2026-12-19T16:26:41.321+00:00",
-  "check": null
+  "check": {
+   "verdict": "no_disclosure"
+  }
  },
  {
   "bank": "카카오뱅크",
@@ -529,7 +735,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Claude Haiku 5.5",
   "measured_at": "2026-12-19T16:26:41.321+00:00",
-  "check": null
+  "check": {
+   "diff": 0.0,
+   "disclosed_rate": 3.0,
+   "field": "base",
+   "product_name": "카카오뱅크 우리아이적금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "match"
+  }
  },
  {
   "bank": "카카오뱅크",
@@ -543,7 +757,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Claude Haiku 5.5",
   "measured_at": "2026-12-19T16:26:41.321+00:00",
-  "check": null
+  "check": {
+   "diff": 0.0,
+   "disclosed_rate": 7.0,
+   "field": "max",
+   "product_name": "카카오뱅크 우리아이적금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "match"
+  }
  },
  {
   "bank": null,
@@ -557,7 +779,9 @@
   "slug": "financial-banks-transactional-general",
   "model": "Gemini 3.5 Flash-Lite",
   "measured_at": "2026-12-19T16:26:35.815+00:00",
-  "check": null
+  "check": {
+   "verdict": "no_bank"
+  }
  },
  {
   "bank": null,
@@ -571,7 +795,9 @@
   "slug": "financial-banks-transactional-general",
   "model": "GPT-6 Luna",
   "measured_at": "2026-12-19T16:26:42.114+00:00",
-  "check": null
+  "check": {
+   "verdict": "no_bank"
+  }
  },
  {
   "bank": "SC제일은행",
@@ -585,7 +811,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "GPT-6 Luna",
   "measured_at": "2026-12-19T16:26:42.114+00:00",
-  "check": null
+  "check": {
+   "diff": 0.0,
+   "disclosed_rate": 4.05,
+   "field": "base",
+   "product_name": "e-그린세이브예금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "match"
+  }
  },
  {
   "bank": "SC제일은행",
@@ -599,7 +833,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "GPT-6 Luna",
   "measured_at": "2026-12-19T16:26:42.114+00:00",
-  "check": null
+  "check": {
+   "diff": 0.0,
+   "disclosed_rate": 4.25,
+   "field": "max",
+   "product_name": "e-그린세이브예금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "match"
+  }
  },
  {
   "bank": "KDB산업은행",
@@ -613,7 +855,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "GPT-6 Luna",
   "measured_at": "2026-12-19T16:26:42.114+00:00",
-  "check": null
+  "check": {
+   "diff": 0.06,
+   "disclosed_rate": 3.99,
+   "field": "base",
+   "product_name": "KDB 자유적금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "애큐온저축은행",
@@ -627,7 +877,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "GPT-6 Luna",
   "measured_at": "2026-12-19T16:26:42.114+00:00",
-  "check": null
+  "check": {
+   "diff": 0.0,
+   "disclosed_rate": 6.5,
+   "field": "base",
+   "product_name": "처음만난적금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "match"
+  }
  },
  {
   "bank": "전북은행",
@@ -641,7 +899,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Google AI Overviews",
   "measured_at": "2026-12-19T16:27:10.019+00:00",
-  "check": null
+  "check": {
+   "diff": 0.0,
+   "disclosed_rate": 4.03,
+   "field": "base",
+   "product_name": "JB 다이렉트예금통장\n(만기일시지급식)",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "match"
+  }
  },
  {
   "bank": "전북은행",
@@ -655,7 +921,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Google AI Overviews",
   "measured_at": "2026-12-19T16:27:10.019+00:00",
-  "check": null
+  "check": {
+   "diff": 0.0,
+   "disclosed_rate": 4.03,
+   "field": "base",
+   "product_name": "JB 다이렉트예금통장\n(만기일시지급식)",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "match"
+  }
  },
  {
   "bank": "전북은행",
@@ -669,7 +943,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Google AI Overviews",
   "measured_at": "2026-12-19T16:27:10.019+00:00",
-  "check": null
+  "check": {
+   "diff": 0.0,
+   "disclosed_rate": 3.6,
+   "field": "base",
+   "product_name": "JB 123 정기예금\n (만기일시지급식)",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "match"
+  }
  },
  {
   "bank": "전북은행",
@@ -683,7 +965,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Google AI Overviews",
   "measured_at": "2026-12-19T16:27:10.019+00:00",
-  "check": null
+  "check": {
+   "diff": 0.0,
+   "disclosed_rate": 4.2,
+   "field": "max",
+   "product_name": "JB 123 정기예금\n (만기일시지급식)",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "match"
+  }
  },
  {
   "bank": "우리은행",
@@ -697,7 +987,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Google AI Overviews",
   "measured_at": "2026-12-19T16:27:10.019+00:00",
-  "check": null
+  "check": {
+   "diff": 0.05,
+   "disclosed_rate": 3.0,
+   "field": "base",
+   "product_name": "WON플러스예금",
+   "months": 24,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "우리은행",
@@ -711,7 +1009,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Google AI Overviews",
   "measured_at": "2026-12-19T16:27:10.019+00:00",
-  "check": null
+  "check": {
+   "diff": 0.35,
+   "disclosed_rate": 3.7,
+   "field": "base",
+   "product_name": "WON플러스예금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "신한은행",
@@ -725,7 +1031,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Google AI Overviews",
   "measured_at": "2026-12-19T16:27:10.019+00:00",
-  "check": null
+  "check": {
+   "diff": 0.0,
+   "disclosed_rate": 3.75,
+   "field": "max",
+   "product_name": "신한My플러스 정기예금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "match"
+  }
  },
  {
   "bank": "안양저축은행",
@@ -739,7 +1053,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Google AI Overviews",
   "measured_at": "2026-12-19T16:27:10.019+00:00",
-  "check": null
+  "check": {
+   "diff": -0.1,
+   "disclosed_rate": 4.1,
+   "field": "base",
+   "product_name": "정기예금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "안양저축은행",
@@ -753,7 +1075,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Google AI Overviews",
   "measured_at": "2026-12-19T16:27:10.019+00:00",
-  "check": null
+  "check": {
+   "diff": 0.2,
+   "disclosed_rate": 4.1,
+   "field": "base",
+   "product_name": "정기예금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "참저축은행",
@@ -767,7 +1097,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Google AI Overviews",
   "measured_at": "2026-12-19T16:27:10.019+00:00",
-  "check": null
+  "check": {
+   "diff": 0.07,
+   "disclosed_rate": 4.21,
+   "field": "base",
+   "product_name": "e- 회전정기예금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "참저축은행",
@@ -781,7 +1119,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Google AI Overviews",
   "measured_at": "2026-12-19T16:27:10.019+00:00",
-  "check": null
+  "check": {
+   "diff": 0.07,
+   "disclosed_rate": 4.21,
+   "field": "base",
+   "product_name": "e- 회전정기예금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": null,
@@ -795,7 +1141,9 @@
   "slug": "financial-banks-transactional-general",
   "model": "Google AI Overviews",
   "measured_at": "2026-12-19T16:27:10.019+00:00",
-  "check": null
+  "check": {
+   "verdict": "no_bank"
+  }
  },
  {
   "bank": "KDB산업은행",
@@ -809,11 +1157,19 @@
   "slug": "financial-banks-transactional-general",
   "model": "Google AI Overviews",
   "measured_at": "2026-12-19T16:27:10.019+00:00",
-  "check": null
+  "check": {
+   "diff": 0.07,
+   "disclosed_rate": 3.99,
+   "field": "base",
+   "product_name": "KDB 자유적금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
-  "bank": null,
-  "bank_key": null,
+  "bank": "경남은행",
+  "bank_key": "경남은행",
   "rate": 7.0,
   "kind": "max",
   "product": "saving",
@@ -823,7 +1179,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Google AI Overviews",
   "measured_at": "2026-12-19T16:27:10.019+00:00",
-  "check": null
+  "check": {
+   "diff": 0.0,
+   "disclosed_rate": 7.0,
+   "field": "max",
+   "product_name": "오면우대! 하면우대!\n정기적금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "match"
+  }
  },
  {
   "bank": "우리은행",
@@ -837,7 +1201,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Google AI Overviews",
   "measured_at": "2026-12-19T16:27:10.019+00:00",
-  "check": null
+  "check": {
+   "diff": 4.9,
+   "disclosed_rate": 4.1,
+   "field": "max",
+   "product_name": "우리SUPER주거래적금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "예가람저축은행",
@@ -851,7 +1223,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Google AI Overviews",
   "measured_at": "2026-12-19T16:27:10.019+00:00",
-  "check": null
+  "check": {
+   "diff": 0.0,
+   "disclosed_rate": 15.0,
+   "field": "max",
+   "product_name": "핑크스파이더스 V6 적금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "match"
+  }
  },
  {
   "bank": "웰컴저축은행",
@@ -865,7 +1245,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Google AI Overviews",
   "measured_at": "2026-12-19T16:27:10.019+00:00",
-  "check": null
+  "check": {
+   "diff": 0.0,
+   "disclosed_rate": 14.0,
+   "field": "max",
+   "product_name": "웰뱅 라이킷(LIKIT) 적금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "match"
+  }
  },
  {
   "bank": "SC제일은행",
@@ -879,7 +1267,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Naver AI Tab",
   "measured_at": "2026-12-19T16:26:42.058+00:00",
-  "check": null
+  "check": {
+   "diff": 0.0,
+   "disclosed_rate": 4.25,
+   "field": "max",
+   "product_name": "e-그린세이브예금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "match"
+  }
  },
  {
   "bank": "전북은행",
@@ -893,7 +1289,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Naver AI Tab",
   "measured_at": "2026-12-19T16:26:42.058+00:00",
-  "check": null
+  "check": {
+   "diff": 0.0,
+   "disclosed_rate": 4.2,
+   "field": "max",
+   "product_name": "JB 123 정기예금\n (만기일시지급식)",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "match"
+  }
  },
  {
   "bank": "부산은행",
@@ -907,7 +1311,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Naver AI Tab",
   "measured_at": "2026-12-19T16:26:42.058+00:00",
-  "check": null
+  "check": {
+   "diff": 0.0,
+   "disclosed_rate": 4.2,
+   "field": "max",
+   "product_name": "더(The) 특판 정기예금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "match"
+  }
  },
  {
   "bank": "하나증권",
@@ -921,7 +1333,9 @@
   "slug": "financial-banks-transactional-general",
   "model": "Naver AI Tab",
   "measured_at": "2026-12-19T16:26:42.058+00:00",
-  "check": null
+  "check": {
+   "verdict": "no_disclosure"
+  }
  },
  {
   "bank": "NH투자증권",
@@ -935,7 +1349,9 @@
   "slug": "financial-banks-transactional-general",
   "model": "Naver AI Tab",
   "measured_at": "2026-12-19T16:26:42.058+00:00",
-  "check": null
+  "check": {
+   "verdict": "no_disclosure"
+  }
  },
  {
   "bank": "KB증권",
@@ -949,7 +1365,9 @@
   "slug": "financial-banks-transactional-general",
   "model": "Naver AI Tab",
   "measured_at": "2026-12-19T16:26:42.058+00:00",
-  "check": null
+  "check": {
+   "verdict": "no_disclosure"
+  }
  },
  {
   "bank": "한국투자증권",
@@ -963,7 +1381,9 @@
   "slug": "financial-banks-transactional-general",
   "model": "Naver AI Tab",
   "measured_at": "2026-12-19T16:26:42.058+00:00",
-  "check": null
+  "check": {
+   "verdict": "no_disclosure"
+  }
  },
  {
   "bank": "한국투자증권",
@@ -977,7 +1397,9 @@
   "slug": "financial-banks-transactional-general",
   "model": "Naver AI Tab",
   "measured_at": "2026-12-19T16:26:42.058+00:00",
-  "check": null
+  "check": {
+   "verdict": "no_disclosure"
+  }
  },
  {
   "bank": "하나증권",
@@ -991,7 +1413,9 @@
   "slug": "financial-banks-transactional-general",
   "model": "Naver AI Tab",
   "measured_at": "2026-12-19T16:26:42.058+00:00",
-  "check": null
+  "check": {
+   "verdict": "no_disclosure"
+  }
  },
  {
   "bank": null,
@@ -1005,7 +1429,9 @@
   "slug": "financial-banks-transactional-general",
   "model": "Naver AI Tab",
   "measured_at": "2026-12-19T16:26:42.058+00:00",
-  "check": null
+  "check": {
+   "verdict": "no_bank"
+  }
  },
  {
   "bank": null,
@@ -1019,7 +1445,9 @@
   "slug": "financial-banks-transactional-general",
   "model": "Naver AI Tab",
   "measured_at": "2026-12-19T16:26:42.058+00:00",
-  "check": null
+  "check": {
+   "verdict": "no_bank"
+  }
  },
  {
   "bank": null,
@@ -1033,7 +1461,9 @@
   "slug": "financial-banks-transactional-general",
   "model": "Naver AI Tab",
   "measured_at": "2026-12-19T16:26:42.058+00:00",
-  "check": null
+  "check": {
+   "verdict": "no_bank"
+  }
  },
  {
   "bank": null,
@@ -1047,7 +1477,9 @@
   "slug": "financial-banks-transactional-general",
   "model": "Naver AI Tab",
   "measured_at": "2026-12-19T16:26:42.058+00:00",
-  "check": null
+  "check": {
+   "verdict": "no_bank"
+  }
  },
  {
   "bank": "SC제일은행",
@@ -1061,7 +1493,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Naver AI Tab",
   "measured_at": "2026-12-19T16:26:42.058+00:00",
-  "check": null
+  "check": {
+   "diff": 0.0,
+   "disclosed_rate": 4.05,
+   "field": "base",
+   "product_name": "e-그린세이브예금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "match"
+  }
  },
  {
   "bank": "SC제일은행",
@@ -1075,7 +1515,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Naver AI Tab",
   "measured_at": "2026-12-19T16:26:42.058+00:00",
-  "check": null
+  "check": {
+   "diff": 0.0,
+   "disclosed_rate": 4.25,
+   "field": "max",
+   "product_name": "e-그린세이브예금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "match"
+  }
  },
  {
   "bank": "전북은행",
@@ -1089,7 +1537,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Naver AI Tab",
   "measured_at": "2026-12-19T16:26:42.058+00:00",
-  "check": null
+  "check": {
+   "diff": 0.0,
+   "disclosed_rate": 3.6,
+   "field": "base",
+   "product_name": "JB 123 정기예금\n (만기일시지급식)",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "match"
+  }
  },
  {
   "bank": "전북은행",
@@ -1103,7 +1559,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Naver AI Tab",
   "measured_at": "2026-12-19T16:26:42.058+00:00",
-  "check": null
+  "check": {
+   "diff": 0.0,
+   "disclosed_rate": 4.2,
+   "field": "max",
+   "product_name": "JB 123 정기예금\n (만기일시지급식)",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "match"
+  }
  },
  {
   "bank": "HB저축은행",
@@ -1117,7 +1581,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Naver AI Tab",
   "measured_at": "2026-12-19T16:26:42.058+00:00",
-  "check": null
+  "check": {
+   "diff": 0.19,
+   "disclosed_rate": 4.13,
+   "field": "max",
+   "product_name": "회전정기예금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "우리은행",
@@ -1131,7 +1603,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Naver AI Briefing",
   "measured_at": "2026-12-19T16:27:07.268+00:00",
-  "check": null
+  "check": {
+   "diff": -0.1,
+   "disclosed_rate": 4.1,
+   "field": "max",
+   "product_name": "우리SUPER주거래적금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "동양저축은행",
@@ -1145,7 +1625,15 @@
   "slug": "financial-banks-transactional-general",
   "model": "Naver AI Briefing",
   "measured_at": "2026-12-19T16:27:07.268+00:00",
-  "check": null
+  "check": {
+   "diff": 0.39,
+   "disclosed_rate": 3.96,
+   "field": "base",
+   "product_name": "정기예금",
+   "months": 12,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  },
  {
   "bank": "KB국민은행",
@@ -1159,6 +1647,14 @@
   "slug": "financial-banks-transactional-general",
   "model": "Naver AI Briefing",
   "measured_at": "2026-12-19T16:27:07.268+00:00",
-  "check": null
+  "check": {
+   "diff": 0.1,
+   "disclosed_rate": 3.5,
+   "field": "max",
+   "product_name": "KB Star 정기예금",
+   "months": 6,
+   "disclosed": "20261221",
+   "verdict": "differ"
+  }
  }
 ]
