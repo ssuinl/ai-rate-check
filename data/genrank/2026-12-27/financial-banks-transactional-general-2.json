@@ -1,0 +1,2140 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.3",
+  "week_start": "2026-12-27",
+  "measured_at": "2026-12-26T15:26:55.794+00:00",
+  "generated_at": "2026-12-28T07:09:05.388Z"
+ },
+ "question": {
+  "id": "41db733d-22c9-4f9d-aa85-77d77afe4ab9",
+  "slug": "financial-banks-transactional-general-2",
+  "text": "파킹통장 이자 많이 주는 은행 어디야?",
+  "status": "active",
+  "replaced_by": null,
+  "region_id": null,
+  "intent": "transactional",
+  "topic": null,
+  "categories": [
+   "services-financial-banks"
+  ]
+ },
+ "week_start": "2026-12-27",
+ "methodology_version": "7.3",
+ "models": [
+  {
+   "model_id": "anthropic/claude-haiku-5.5",
+   "name": "Claude Haiku 5.5",
+   "provider": "Anthropic",
+   "weight": 0.19,
+   "web_search": true,
+   "collection": "api"
+  },
+  {
+   "model_id": "google/gemini-3.5-flash-lite",
+   "name": "Gemini 3.5 Flash-Lite",
+   "provider": "Google",
+   "weight": 0.16,
+   "web_search": true,
+   "collection": "api"
+  },
+  {
+   "model_id": "openai/gpt-6-luna",
+   "name": "GPT-6 Luna",
+   "provider": "OpenAI",
+   "weight": 0.25,
+   "web_search": true,
+   "collection": "api"
+  },
+  {
+   "model_id": "serpapi/google-ai-overview",
+   "name": "Google AI Overviews",
+   "provider": "Google",
+   "weight": 0.09,
+   "web_search": true,
+   "collection": "api"
+  },
+  {
+   "model_id": "serpapi/naver-ai-mode",
+   "name": "Naver AI Tab",
+   "provider": "Naver",
+   "weight": 0.08,
+   "web_search": true,
+   "collection": "api"
+  },
+  {
+   "model_id": "serpapi/naver-ai-overview",
+   "name": "Naver AI Briefing",
+   "provider": "Naver",
+   "weight": 0.23,
+   "web_search": true,
+   "collection": "api"
+  }
+ ],
+ "responses": [
+  {
+   "model_id": "anthropic/claude-haiku-5.5",
+   "measured_at": "2026-12-26T15:26:53.516+00:00",
+   "week_start": "2026-12-27",
+   "route": "direct",
+   "search_location": null,
+   "response_text": "지금 시점(2026년 12월 말)에 확인된 자료 기준으로 보면, **우대조건 없이 가장 높은 금리는 저축은행 상품**입니다. 다만 금리가 높은 상품일수록 적용 한도가 작아서, 목돈이라면 한도를 보고 나눠 넣어야 합니다.\n\n**1. 우대조건 없이 받는 기본금리 (12월 23일 기준)**\n- **KB저축은행 KB팡팡mini통장: 연 6.00%**가 가장 높습니다. 2026년 12월 23일 오후 6시 30분 기준, 우대조건 없는 파킹통장 중 최고 금리는 KB저축은행 KB팡팡mini통장의 연 6.00%예요.\n- 2위는 **다올저축은행 Fi 파킹통장 연 5.00%**, 3위는 참저축은행 보통예금(파킹통장) 연 4.50%입니다. 2–순위 그대로 Fi 파킹통장 다올저축은행 홈페이지 12개월 5.00%, 5–순위 그대로 보통예금(파킹통장) 참저축은행 홈페이지 12개월 4.50%\n- 참고로 같은 날 기준 파킹통장 금리의 중간값은 12월 중위 금리는 1일 3.00%에서 23일 3.10%로 0.10%p 올랐어요.\n\n**2. 한도와 우대조건을 같이 봐야 합니다**\n- 최고 금리에는 우대조건이 붙는 경우가 많습니다. 예를 들어 OK저축은행 OK짠테크통장Ⅱ는 기본 연 5.00%, 최고 연 7.00%이며 50만원 이하분에만 적용되고, 최고금리에는 우대조건이 필요합니다. 소액 비상금용으로 쓸 만합니다.\n- 목돈(1,000만 원 이상)은 한도가 넓은 상품을 봐야 합니다. 9월 자료 기준으로는 조건 없는 파킹통장 금리 1위는 연 3.2%(IBK저축은행·신한저축은행)였습니다. 다만 이 자료는 3개월 이상 지난 것이라 지금 금리와 다를 수 있습니다.\n\n**3. 인터넷은행 (참고, 자료가 오래됨)**\n- 11월 자료에 따르면 카카오뱅크 세이프박스는 연 1.80%, 케이뱅크 플러스박스는 5천만원 이하분 연 1.81%, 초과분 연 2.20%, 토스뱅크 통장은 연 1.00%로 안내됩니다. 은행 앱 하나로 쓰기 편하지만 저축은행보다는 낮습니다.\n\n**정리**\n- 소액: OK짠테크, KB팡팡mini 등 저축은행 고금리 상품 (우대조건 확인)\n- 목돈: 한도가 넉넉한 저축은행 상품을 나눠서 예치\n- 편의성 중시: 인터넷은행 또는 1금융권 파킹통장\n\n자료마다 금리와 우대조건이 다르고 파킹통장 금리는 자주 바뀝니다. 가입 전에 각 은행이나 저축은행 홈페이지에서 **최신 공시 금리, 한도, 우대조건**을 꼭 확인하세요. 이자에는 보통 세금(이자소득세 15.4%)이 떼이니 세후 금액도 함께 계산해 보시는 게 좋습니다.",
+   "entities": [
+    {
+     "id": "baa2c475-d53e-4527-a129-77993ea86800",
+     "slug": "kb저축은행",
+     "name": "KB저축은행",
+     "rank": 1,
+     "role": "answer"
+    },
+    {
+     "id": "97337a7b-ce96-425e-afbf-447531bc2fc6",
+     "slug": "다올저축은행",
+     "name": "다올저축은행",
+     "rank": 3,
+     "role": "answer"
+    },
+    {
+     "id": "29953ef5-69c7-4b60-9639-dc1921742de8",
+     "slug": "참저축은행",
+     "name": "참저축은행",
+     "rank": 5,
+     "role": "answer"
+    },
+    {
+     "id": "3c0c7589-62b3-40c6-b06a-ce2061e1a827",
+     "slug": "ok저축은행",
+     "name": "OK저축은행",
+     "rank": 7,
+     "role": "answer"
+    },
+    {
+     "id": "a5b94d03-0382-4e7e-950d-7688a4333439",
+     "slug": "ibk저축은행",
+     "name": "IBK저축은행",
+     "rank": 9,
+     "role": "answer"
+    },
+    {
+     "id": "bcbb7288-7192-4e45-8ef4-1ec86c3cb06f",
+     "slug": "신한저축은행",
+     "name": "신한저축은행",
+     "rank": 10,
+     "role": "answer"
+    },
+    {
+     "id": "4c9cd6ee-3039-42c5-a3c4-dfe6f8085d94",
+     "slug": "카카오뱅크",
+     "name": "카카오뱅크",
+     "rank": 11,
+     "role": "answer"
+    },
+    {
+     "id": "cd526481-cb06-4376-8182-6acb7403a602",
+     "slug": "케이뱅크",
+     "name": "케이뱅크",
+     "rank": 13,
+     "role": "answer"
+    },
+    {
+     "id": "b5e3a152-67df-4016-9dc3-d815af9bab87",
+     "slug": "토스뱅크",
+     "name": "토스뱅크",
+     "rank": 15,
+     "role": "answer"
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://www.bankboard.kr/parking",
+     "domain": "bankboard.kr",
+     "title": "파킹통장 금리 비교",
+     "type": "other"
+    },
+    {
+     "url": "https://news.make2t.kr/2026/11/parking-account-interest-rate-comparison-2026.html",
+     "domain": "news.make2t.kr",
+     "title": "파킹통장 금리 비교 2026｜카카오·케이·토스·저축은행 최신 금리 확인법",
+     "type": "other"
+    },
+    {
+     "url": "https://kokcheck.com/biz/2026-09-15-parking-account-rate/",
+     "domain": "kokcheck.com",
+     "title": "파킹통장 금리 순위 2026년 9월 — 153개 공시 조회, 3.2%는 두 곳",
+     "type": "other"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "model_id": "google/gemini-3.5-flash-lite",
+   "measured_at": "2026-12-26T15:26:47.217+00:00",
+   "week_start": "2026-12-27",
+   "route": "openrouter",
+   "search_location": null,
+   "response_text": "파킹통장은 **‘넣어두는 금액(한도)’**과 **‘우대 조건’**에 따라 이자가 천차만별입니다. 광고에서 보는 높은 금리는 대부분 **소액(예: 50만 원 이하)**에만 적용되는 경우가 많으므로, 예치하려는 금액 규모에 맞춰 선택하는 것이 유리합니다.\n\n주요 파킹통장 현황과 추천 상품은 다음과 같습니다.\n\n---\n\n### 1. 소액 비상금용 (최고 연 6% ~ 7%대)\n적은 금액(보통 30만~50만 원 이하)을 아주 알차게 굴리고 싶을 때 적합합니다.\n* **OK저축은행 OK짠테크통장:** 50만 원 이하 구간에서 간편결제(네이버페이, 카카오페이 등) 등록 조건 충족 시 **최고 연 7.0%** (기본금리 제외 우대 적용)\n* **SBI저축은행 생활파킹통장 / KB저축은행 KB팡팡mini통장 등:** 조건 충족 시 소액 구간에서 **연 6%~7%대**의 높은 최고금리를 제공합니다.\n* *주의점:* 이 금리는 정해진 **소액 한도까지만** 적용되고, 금액이 이보다 커지면 기본금리(연 2%대 이하)로 뚝 떨어지므로 큰돈을 넣으면 실효 이자가 낮아집니다.\n\n### 2. 목돈 보관용 (1억 원 이하, 연 2.5% ~ 3.3%대)\n수천만 원 이상의 목돈을 한곳에 안전하게 넣어두고 싶을 때 유리합니다.\n* **DB저축은행 DreamBig 보통예금:** 최대 1억~2억 원까지 **연 3.3%** 수준의 높은 금리를 제공하여 목돈 보관용으로 인기가 높습니다.\n* **카카오뱅크 세이프박스:** 최대 1억 원까지 **연 2.7%** (기본 1.8%)\n* **케이뱅크 플러스박스:** 한도 제한 없이 5,000만 원 초과분부터 **연 2.5%** (5,000만 원 이하는 연 1.81%, 매일 즉시 이자 받기 가능)\n* **토스뱅크 나눠모으기 통장:** 전 구간 동일 **연 1.4%** (매일 자동 이자 지급)\n\n### 3. 1금융권 안전형 (연 4%대)\n저축은행보다 시중/지방은행의 안정성을 선호하는 경우 선택할 수 있습니다.\n* **전북은행 씨드모아 통장:** 첫 거래 및 마케팅 동의 등의 조건을 충족하면 **최고 연 4.0% ~ 4.11%** 수준의 1금융권 중에서는 비교적 높은 금리를 제공합니다.\n\n---\n\n💡 **선택 팁 요약**\n* **내 예치금이 50만 원 이하의 쌈짓돈이다:** OK저축은행 짠테크 등 **소액 고금리 저축은행 통장**\n* **내 예치금이 수천만 원 이상의 목돈이다:** DB저축은행 드림빅(연 3.3%)이나 인터넷은행 세이프박스·플러스박스 등 **한도가 넉넉한 통장**이 유리합니다. \n* 가입하시기 전 각 은행 앱에서 **세전/세후 금리, 우대조건(간편결제 연결 등), 적용 한도**를 꼭 다시 한번 확인해 보세요.",
+   "entities": [
+    {
+     "id": "3c0c7589-62b3-40c6-b06a-ce2061e1a827",
+     "slug": "ok저축은행",
+     "name": "OK저축은행",
+     "rank": 1,
+     "role": "answer"
+    },
+    {
+     "id": "6eadaf5a-93f3-40a6-9d72-552b34e5c85a",
+     "slug": "교보sbi저축은행",
+     "name": "교보SBI저축은행",
+     "rank": 3,
+     "role": "answer"
+    },
+    {
+     "id": "baa2c475-d53e-4527-a129-77993ea86800",
+     "slug": "kb저축은행",
+     "name": "KB저축은행",
+     "rank": 5,
+     "role": "answer"
+    },
+    {
+     "id": "bc49ff12-d3d8-42d5-8b15-19d79c00bc9c",
+     "slug": "db저축은행",
+     "name": "DB저축은행",
+     "rank": 7,
+     "role": "answer"
+    },
+    {
+     "id": "4c9cd6ee-3039-42c5-a3c4-dfe6f8085d94",
+     "slug": "카카오뱅크",
+     "name": "카카오뱅크",
+     "rank": 9,
+     "role": "answer"
+    },
+    {
+     "id": "cd526481-cb06-4376-8182-6acb7403a602",
+     "slug": "케이뱅크",
+     "name": "케이뱅크",
+     "rank": 11,
+     "role": "answer"
+    },
+    {
+     "id": "b5e3a152-67df-4016-9dc3-d815af9bab87",
+     "slug": "토스뱅크",
+     "name": "토스뱅크",
+     "rank": 13,
+     "role": "answer"
+    },
+    {
+     "id": "d2309268-e0fe-416b-aecf-5b8684addbaa",
+     "slug": "전북은행",
+     "name": "전북은행",
+     "rank": 15,
+     "role": "answer"
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://moneylemon.kr/parking-account-rates-2026/",
+     "domain": "moneylemon.kr",
+     "title": "moneylemon.kr",
+     "type": "other"
+    },
+    {
+     "url": "https://www.ajd.co.kr/contents/basic-tip/detail/%ED%8C%8C%ED%82%B9%ED%86%B5%EC%9E%A5_%EA%B8%88%EB%A6%AC_%EB%B9%84%EA%B5%90_2026_%EC%9A%B0%EB%8C%80%EC%A1%B0%EA%B1%B4%C2%B7%ED%95%9C%EB%8F%84_%ED%95%A8%EC%A0%95%EA%B3%BC_%EC%9C%A0%ED%98%95%EB%B3%84_%EC%B6%94%EC%B2%9C_1%EB%B6%84_%ED%85%8C%EC%8A%A4%ED%8A%B8-96121",
+     "domain": "ajd.co.kr",
+     "title": "ajd.co.kr",
+     "type": "other"
+    },
+    {
+     "url": "https://dlstodgksqkd.com/2026%EB%85%84-%ED%8C%8C%ED%82%B9%ED%86%B5%EC%9E%A5/",
+     "domain": "dlstodgksqkd.com",
+     "title": "dlstodgksqkd.com",
+     "type": "other"
+    },
+    {
+     "url": "https://www.diarypoint.com/news/articleView.html?idxno=8724",
+     "domain": "diarypoint.com",
+     "title": "diarypoint.com",
+     "type": "other"
+    },
+    {
+     "url": "https://www.bankboard.kr/parking",
+     "domain": "bankboard.kr",
+     "title": "bankboard.kr",
+     "type": "other"
+    },
+    {
+     "url": "https://www.xn--z92b13lg5f73m.com/bbs/board.php?bo_table=news&wr_id=1679",
+     "domain": "xn--z92b13lg5f73m.com",
+     "title": "xn--z92b13lg5f73m.com",
+     "type": "other"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "model_id": "openai/gpt-6-luna",
+   "measured_at": "2026-12-26T15:26:55.794+00:00",
+   "week_start": "2026-12-27",
+   "route": "direct",
+   "search_location": null,
+   "response_text": "**예치금액에 따라 달라요.** 2026년 12월 25~26일 확인된 비교 기준으로 보면:\n\n- **30만~100만 원 정도:** 최고금리만 보면 KB저축은행 **KB팡팡mini통장** 등이 눈에 띄지만, 높은 금리는 소액 한도·우대조건이 붙고 신규 가입이 막혀 있을 수 있어요. ([parkingpick.kr](https://www.parkingpick.kr/?utm_source=openai))\n- **조건 없이 소액을 맡길 때:** 다올저축은행 **Fi 쌈짓돈Ⅲ**는 **100만 원까지 연 5.0%(세전)**를 안내하고 있어요. 100만 원을 넘는 금액은 구간별 금리가 낮아집니다. ([daolsb.com](https://www.daolsb.com/deposit/goods.do?gds_cd=DC215&utm_source=openai))\n- **수백만~수천만 원 이상:** 광고의 최고금리보다 **내 예치금 전체에 실제 적용되는 금리**를 비교하세요. 최근 비교에선 1,000만 원 기준으로 일부 저축은행 상품이 실효 연 3%대 중반으로 거론되지만, 금리와 가입 가능 여부는 바뀔 수 있어요. ([blog.iinfo.kr](https://blog.iinfo.kr/finance/parking-account-rate-comparison-2026-12/?utm_source=openai))\n\n**한줄 추천:** 100만 원 이하라면 다올 Fi 쌈짓돈Ⅲ부터 확인하고, 그 이상이면 은행 앱에서 잔액 구간별 금리를 비교해보세요. 파킹통장은 변동금리라 가입 직전에 확인하는 게 안전합니다. 금액을 알려주시면 그 금액 기준으로 후보를 추려드릴게요.",
+   "entities": [
+    {
+     "id": "baa2c475-d53e-4527-a129-77993ea86800",
+     "slug": "kb저축은행",
+     "name": "KB저축은행",
+     "rank": 1,
+     "role": "answer"
+    },
+    {
+     "id": "97337a7b-ce96-425e-afbf-447531bc2fc6",
+     "slug": "다올저축은행",
+     "name": "다올저축은행",
+     "rank": 3,
+     "role": "answer"
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://www.parkingpick.kr/",
+     "domain": "parkingpick.kr",
+     "title": "금리 TOP10·부동산 정책·신규 분양 | 파킹픽",
+     "type": "other"
+    },
+    {
+     "url": "https://www.daolsb.com/deposit/goods.do?gds_cd=DC215",
+     "domain": "daolsb.com",
+     "title": "Fi 쌈짓돈Ⅲ 통장 | 다올저축은행",
+     "type": "other"
+    },
+    {
+     "url": "https://blog.iinfo.kr/finance/parking-account-rate-comparison-2026-12/",
+     "domain": "blog.iinfo.kr",
+     "title": "파킹통장 금리 비교 12월 하순 — 카카오뱅크·SC제일 바뀐 조건과 순위",
+     "type": "other"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "model_id": "serpapi/google-ai-overview",
+   "measured_at": "2026-12-26T15:26:52.561+00:00",
+   "week_start": "2026-12-27",
+   "route": "direct",
+   "search_location": null,
+   "response_text": "2026년 12월 기준, 파킹통장 최고 금리는 소액 한도(30만~200만 원) 기준 연 7~8%대, 목돈(1,000만 원~1억 원 이상) 기준 연 3.3~3.5%대입니다.\n\n파킹통장은 예치 금액 구간별로 금리가 다르게 적용되는 경우가 많으므로, 본인이 맡길 금액에 맞춰 선택해야 합니다.\n\n## 1. 소액 비상금용 (30만 원 ~ 200만 원 이하)\n\n소액 구간에 파격적인 우대금리를 제공하는 상품들입니다.\n\n은행 | 상품명 | 최고 금리 (세전) | 최고금리 한도 | 주요 우대조건 및 특징\n\nKB저축은행 | KB팡팡mini통장 | 연 8.00% | 30만 원 이하 | 기본 연 6.0%, 신규 고객·체크카드 및 간편결제 등록 등 우대\n\n교보SBI저축은행 | 생활파킹통장 | 연 7.70% | 200만 원 이하 | 기본 연 2.7%, 신규 고객(1년)·만 39세 이하·간편결제 등록 우대\n\nOK저축은행 | OK짠테크통장Ⅱ | 연 7.00% | 50만 원 이하 | 기본 연 5.0%, 첫 거래 우대 등 적용\n\n광주은행 | 매일이자Wa파킹통장 | 연 7.00% | 30만 원 이하 | 1금융권, 특판 기간 가입 시 3개월간 최고금리 적용\n\n## 2. 목돈 보관용 (1,000만 원 ~ 1억 원 이상)\n\n소액 최고금리 통장은 한도 초과 금액의 금리가 낮아(연 0.2~2%대), 목돈을 넣으면 실제 수익률이 크게 떨어집니다. 목돈은 조건 없이 넓은 구간에 3%대 중반을 주는 통장이 유리합니다.\n\n은행 | 상품명 | 적용 금리 (세전) | 적용 한도 | 특징\n\nHB저축은행 | HB하루플러스통장 | 연 4.00~5.20% | 1,000만 원 이하 | 100만 원 이하 최고 연 5%대, 1,000만 원까지 연 4%대 적용\n\nJT저축은행 | JT점프업Ⅱ 저축예금 | 연 3.50% | 5,000만 원 이하 | 별도 우대조건 없이 단일 금리 적용\n\n키움저축은행 | 더 키움 플러스 | 연 3.30~3.50% | 2억 원 이하 | 고액 예치 시 유리 (초과분 연 2.00%)\n\n한국증권금융 | 증금 매일모아 통장 | 연 3.25% | 한도 없음 | 우대조건·한도 없는 단일금리 및 매일 이자 지급(일복리)\n\n## 💡 가입 전 확인사항\n\n- 1금융권 인터넷은행: 카카오뱅크 세이프박스(연 1.80%), 케이뱅크 플러스박스(연 1.81~2.20%) 등은 금리는 낮지만 앱 편의성과 빠른 이체가 장점입니다.\n\n- 예금자보호: 제1금융권과 저축은행 모두 예금자보호법에 따라 원금과 이자를 합쳐 1인당 1억 원까지 보호됩니다.\n\n- 한도제한계좌: 신규 계좌 개설 시 초기 이체 한도가 제한될 수 있으며, 금리는 수시로 변동되므로 가입 직전 네이버페이 파킹통장 비교나 뱅보드에서 최종 공시 금리를 확인하세요.\n\n정확한 세후 이자 계산과 맞춤 상품을 추천해 드릴 수 있도록 아래 내용을 알려주시겠어요?\n\n- 예치할 예상 금액 (예: 200만 원, 3,000만 원 등)\n\n- 선호하는 금융권 (1금융권 위주 또는 고금리 저축은행 무관)\n\n- 우대조건 충족 가능 여부 (첫 거래 고객, 간편결제 등록 등)",
+   "entities": [
+    {
+     "id": "baa2c475-d53e-4527-a129-77993ea86800",
+     "slug": "kb저축은행",
+     "name": "KB저축은행",
+     "rank": 1,
+     "role": "answer"
+    },
+    {
+     "id": "6eadaf5a-93f3-40a6-9d72-552b34e5c85a",
+     "slug": "교보sbi저축은행",
+     "name": "교보SBI저축은행",
+     "rank": 3,
+     "role": "answer"
+    },
+    {
+     "id": "3c0c7589-62b3-40c6-b06a-ce2061e1a827",
+     "slug": "ok저축은행",
+     "name": "OK저축은행",
+     "rank": 5,
+     "role": "answer"
+    },
+    {
+     "id": "606eeb6d-0ccf-4366-ba6e-f726bc99c9b5",
+     "slug": "광주은행",
+     "name": "광주은행",
+     "rank": 7,
+     "role": "answer"
+    },
+    {
+     "id": "41262098-a7e1-4058-ac63-112b93ae6fd6",
+     "slug": "hb저축은행",
+     "name": "HB저축은행",
+     "rank": 9,
+     "role": "answer"
+    },
+    {
+     "id": "dbaabf8c-3c2d-46be-872b-b426ea00299e",
+     "slug": "jt저축은행",
+     "name": "JT저축은행",
+     "rank": 11,
+     "role": "answer"
+    },
+    {
+     "id": "12bcecc7-1704-40cd-bd05-4ca0b1105181",
+     "slug": "키움저축은행",
+     "name": "키움저축은행",
+     "rank": 13,
+     "role": "answer"
+    },
+    {
+     "id": "00e39b44-ff2c-4691-b2d8-60ae1cdcffb6",
+     "slug": "한국증권금융",
+     "name": "한국증권금융",
+     "rank": 15,
+     "role": "answer"
+    },
+    {
+     "id": "4c9cd6ee-3039-42c5-a3c4-dfe6f8085d94",
+     "slug": "카카오뱅크",
+     "name": "카카오뱅크",
+     "rank": 17,
+     "role": "answer"
+    },
+    {
+     "id": "cd526481-cb06-4376-8182-6acb7403a602",
+     "slug": "케이뱅크",
+     "name": "케이뱅크",
+     "rank": 19,
+     "role": "answer"
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://fluorite94.tistory.com/568",
+     "domain": "fluorite94.tistory.com",
+     "title": "2026년 12월 고금리 파킹통장 TOP 5 비교 - 향삭",
+     "type": "portal"
+    },
+    {
+     "url": "https://augustfamily.tistory.com/555",
+     "domain": "augustfamily.tistory.com",
+     "title": "2026년 12월 파킹통장 vs CMA 금리 비교! 예금자보호 1억 원 상향 후 ...",
+     "type": "portal"
+    },
+    {
+     "url": "https://www.diarypoint.com/news/articleView.html?idxno=8724",
+     "domain": "diarypoint.com",
+     "title": "2026 파킹통장 금리 비교, 소액 최고 연 7.0%·1억원 세후 이자",
+     "type": "other"
+    },
+    {
+     "url": "https://www.bankboard.kr/parking",
+     "domain": "bankboard.kr",
+     "title": "파킹통장 금리 비교 - 뱅보드 차트",
+     "type": "other"
+    },
+    {
+     "url": "https://today-body.tistory.com/entry/%ED%8C%8C%ED%82%B9%ED%86%B5%EC%9E%A5-%EA%B8%88%EB%A6%AC-%EB%B9%84%EA%B5%90-2026%EB%85%84-12%EC%9B%94-%ED%95%9C%EB%8F%84%EB%B3%84-%EC%8B%A4%EC%A0%9C-%EC%9D%B4%EC%9E%90",
+     "domain": "today-body.tistory.com",
+     "title": "파킹통장 금리 비교 2026년 12월 — 최고 연 5%여도 1억 맡기면 2%대 ...",
+     "type": "portal"
+    },
+    {
+     "url": "https://pay.naver.com/savings/detail/92681940efc0919e41abb345d244a7a7",
+     "domain": "pay.naver.com",
+     "title": "생활파킹통장 교보SBI저축은행 최고 7.70%",
+     "type": "portal"
+    },
+    {
+     "url": "https://ian1.tistory.com/entry/parking-account-interest-rate-comparison-2026-12",
+     "domain": "ian1.tistory.com",
+     "title": "2026년 12월 파킹통장 금리 비교｜최고 연 8%는 30만원 ... - 금융 노트",
+     "type": "portal"
+    },
+    {
+     "url": "https://hankook-travel.tistory.com/296",
+     "domain": "hankook-travel.tistory.com",
+     "title": "2026년 12월 정기예금 금리 4%대 부활: 파킹통장과 1천만 원 이자 비교",
+     "type": "portal"
+    },
+    {
+     "url": "https://digital-nomad-willhappen.tistory.com/entry/%ED%8C%8C%ED%82%B9%ED%86%B5%EC%9E%A5-%EA%B8%88%EB%A6%AC-%EB%B9%84%EA%B5%90-2026%EB%85%84-12%EC%9B%94-%EC%A1%B0%EA%B1%B4-%EC%97%86%EC%9D%B4-%EB%86%92%EC%9D%80-%EA%B3%B3-%EC%A0%95%EB%A6%AC",
+     "domain": "digital-nomad-willhappen.tistory.com",
+     "title": "파킹통장 금리 비교 2026년 12월 (조건 없이 높은 곳 정리)",
+     "type": "portal"
+    },
+    {
+     "url": "https://www.tossbank.com/articles/parking-bankbook",
+     "domain": "tossbank.com",
+     "title": "토스뱅크 | 입출금도 자유로운데 금리까지 높다고요? 파킹통장 총정리",
+     "type": "other"
+    },
+    {
+     "url": "https://biz.sbs.co.kr/article/20000292005",
+     "domain": "biz.sbs.co.kr",
+     "title": "세뱃돈 맡겨둘 파킹통장…이자 가장 많이 주는 곳은?",
+     "type": "media"
+    },
+    {
+     "url": "https://pay.naver.com/savings/list/parking",
+     "domain": "pay.naver.com",
+     "title": "네이버페이 파킹통장 예적금 비교",
+     "type": "portal"
+    },
+    {
+     "url": "https://www.ajd.co.kr/contents/basic-tip/detail/%ED%8C%8C%ED%82%B9%ED%86%B5%EC%9E%A5_%EA%B8%88%EB%A6%AC_%EB%B9%84%EA%B5%90_2026_%EC%9A%B0%EB%8C%80%EC%A1%B0%EA%B1%B4%C2%B7%ED%95%9C%EB%8F%84_%ED%95%A8%EC%A0%95%EA%B3%BC_%EC%9C%A0%ED%98%95%EB%B3%84_%EC%B6%94%EC%B2%9C_1%EB%B6%84_%ED%85%8C%EC%8A%A4%ED%8A%B8-96121",
+     "domain": "ajd.co.kr",
+     "title": "파킹통장 금리 비교 2026, 우대조건·한도 함정과 유형별 추천 (1분 ...",
+     "type": "other"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "model_id": "serpapi/naver-ai-mode",
+   "measured_at": "2026-12-26T15:26:54.162+00:00",
+   "week_start": "2026-12-27",
+   "route": "direct",
+   "search_location": null,
+   "response_text": "2026년 12월 기준으로는 **KB저축은행 KB팡팡mini통장**이 최고 연 8.0%로 가장 높고, **교보SBI저축은행 생활파킹통장**은 최고 연 7.7%, **OK저축은행 OK짠테크통장Ⅱ**는 최고 연 7.0%입니다. 다만 최고 금리는 우대조건을 충족하고 정해진 금액 한도 내에 넣었을 때 적용되므로, 넣을 금액과 조건을 함께 비교하는 게 좋아요. [1, 2]\n\n### 소액 구간별 최고 금리 파킹통장 비교\n\n| 예치 금액 | 최고 금리 상품 | 최고 연이율 |\n|---|---|---:|\n| 30만 원 이하 | KB저축은행 KB팡팡mini통장 | 8.0% |\n| 50만 원 이하 | OK저축은행 OK짠테크통장Ⅱ | 7.0% |\n| 100만 원 이하 | HB저축은행 HB하루플러스통장 | 5.2% |\n| 200만 원 이하 | 교보SBI저축은행 생활파킹통장 | 7.7% |\n| 5,000만 원 이하 | 다올저축은행 Fi쌈짓돈Ⅲ통장 | 3.5% |\n| 2억 원 이하 | 우리금융저축은행 첫번째 저축예금 | 3.5% |\n\n [1, 2]\n\n30만 원 이하에 넣을 돈이라면 KB팡팡mini통장이 유리하지만, **50만 원 이하**라면 OK짠테크통장Ⅱ가 더 높은 금리를 적용받아요. 100만 원 이하에서는 HB하루플러스통장보다 교보SBI저축은행 생활파킹통장의 최고 금리가 더 높습니다. [1, 2]\n\n### 1,000만 원 기준 실제 세후 이자 비교\n\n| 상품 | 1,000만 원 예치 시 월 세후 이자 |\n|---|---:|\n| HB저축은행 HB하루플러스통장 | 28,508원 |\n| 다올저축은행 Fi 파킹통장 | 25,380원 |\n| 애큐온저축은행 고수익자유예금 | 24,336원 |\n| 교보SBI저축은행 생활파킹통장 | 20,164원 |\n| OK저축은행 OK짠테크통장Ⅱ | 18,496원 |\n| 카카오뱅크 세이프박스 | 12,515원 |\n\n [3]\n\n1,000만 원을 넣는다면 **HB하루플러스통장**이 월 세후 이자가 가장 많아요. 다만 이 금액은 최고 금리 구간을 넘어서는 금액이 포함된 계산이므로, 실제 이자는 상품별 금리 적용 구간을 확인해야 합니다. [3]\n\n### 고액 구간에서 이자가 높은 인터넷은행 추천\n\n**케이뱅크 플러스박스**는 5,000만 원 초과분에 연 2.50%를 적용합니다. **카카오뱅크 세이프박스**는 1억 원 초과분에 연 2.70%를 적용해요. 두 상품 모두 1억 원 이하에는 연 1.80%가 적용되므로, 1억 원을 넣는다면 케이뱅크가 세전 연 115만 5,000원으로 더 많습니다. [4]\n\n### 파킹통장 선택 시 주의할 점\n\n**최고 금리만 보지 말고, 내가 넣을 금액에 실제로 적용되는 금리**를 확인하세요. 특히 우대금리 조건이 카드 사용이나 마케팅 동의처럼 번거롭다면, 조건을 채우지 않아도 받는 기본금리를 기준으로 비교하는 편이 좋아요. [3, 1]\n\n자금을 어느 정도 기간 동안 예치하실 계획인가요? 기간에 따라 더 유리한 금리를 제공하는 상품이 달라질 수 있어요.\n\n[1] [파킹통장](https://search.naver.com/search.naver?query=%ED%8C%8C%ED%82%B9%ED%86%B5%EC%9E%A5&pkid=661&mra=bkVI)\n[2] [금액별 금리가 가장 높은 파킹통장 TOP 6 추천 순위](https://cafe.naver.com/onepieceholicplus/6267389?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoib25lcGllY2Vob2xpY3BsdXMiLCJhcnRpY2xlSWQiOjYyNjczODksImNhZmVUeXBlIjoiQ0FGRV9VUkwiLCJpc3N1ZWRBdCI6MTc5ODI5ODgwMzcxN30.bFCpJhVv_7_U81stuHABmR4-ZN-TdiUyYzOpilGFdJA)\n[3] [[꿀팁] 2026년 12월 파킹통장 금리 비교 - 1금융권·저축은행 최고금리와 1,000만 원 세후 이자](https://cafe.naver.com/onepieceholicplus/6272441?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoib25lcGllY2Vob2xpY3BsdXMiLCJhcnRpY2xlSWQiOjYyNzI0NDEsImNhZmVUeXBlIjoiQ0FGRV9VUkwiLCJpc3N1ZWRBdCI6MTc5ODI5ODgwMzcxNn0.KtEAo0FYS94jr8iTZy33Ho963BqFZpQxoWZGa50n_-k)\n[4] [“1,000만 원 한 달 맡기면?” 파킹통장 금리비교, OK저축은행·케이뱅크·카카오뱅크 세후 이자](https://blog.naver.com/jta_akataro/224512813119)\n\nAI 답변으로 정확하지 않은 정보가 포함될 수 있어요.",
+   "entities": [
+    {
+     "id": "baa2c475-d53e-4527-a129-77993ea86800",
+     "slug": "kb저축은행",
+     "name": "KB저축은행",
+     "rank": 1,
+     "role": "answer"
+    },
+    {
+     "id": "6eadaf5a-93f3-40a6-9d72-552b34e5c85a",
+     "slug": "교보sbi저축은행",
+     "name": "교보SBI저축은행",
+     "rank": 3,
+     "role": "answer"
+    },
+    {
+     "id": "3c0c7589-62b3-40c6-b06a-ce2061e1a827",
+     "slug": "ok저축은행",
+     "name": "OK저축은행",
+     "rank": 5,
+     "role": "answer"
+    },
+    {
+     "id": "41262098-a7e1-4058-ac63-112b93ae6fd6",
+     "slug": "hb저축은행",
+     "name": "HB저축은행",
+     "rank": 7,
+     "role": "answer"
+    },
+    {
+     "id": "97337a7b-ce96-425e-afbf-447531bc2fc6",
+     "slug": "다올저축은행",
+     "name": "다올저축은행",
+     "rank": 9,
+     "role": "answer"
+    },
+    {
+     "id": "d4872fea-aedf-48ef-8d61-86ea46b1c505",
+     "slug": "우리금융저축은행",
+     "name": "우리금융저축은행",
+     "rank": 11,
+     "role": "answer"
+    },
+    {
+     "id": "15600ea9-9a8c-4597-82d1-c97f813c5538",
+     "slug": "애큐온저축은행",
+     "name": "애큐온저축은행",
+     "rank": 13,
+     "role": "answer"
+    },
+    {
+     "id": "4c9cd6ee-3039-42c5-a3c4-dfe6f8085d94",
+     "slug": "카카오뱅크",
+     "name": "카카오뱅크",
+     "rank": 15,
+     "role": "answer"
+    },
+    {
+     "id": "cd526481-cb06-4376-8182-6acb7403a602",
+     "slug": "케이뱅크",
+     "name": "케이뱅크",
+     "rank": 17,
+     "role": "answer"
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://search.naver.com/search.naver?query=%ED%8C%8C%ED%82%B9%ED%86%B5%EC%9E%A5&pkid=661&mra=bkVI",
+     "domain": "search.naver.com",
+     "title": "파킹통장",
+     "type": "portal"
+    },
+    {
+     "url": "https://cafe.naver.com/onepieceholicplus/6267389?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoib25lcGllY2Vob2xpY3BsdXMiLCJhcnRpY2xlSWQiOjYyNjczODksImNhZmVUeXBlIjoiQ0FGRV9VUkwiLCJpc3N1ZWRBdCI6MTc5ODI5ODgwMzcxN30.bFCpJhVv_7_U81stuHABmR4-ZN-TdiUyYzOpilGFdJA",
+     "domain": "cafe.naver.com",
+     "title": "금액별 금리가 가장 높은 파킹통장 TOP 6 추천 순위",
+     "type": "community"
+    },
+    {
+     "url": "https://cafe.naver.com/onepieceholicplus/6272441?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoib25lcGllY2Vob2xpY3BsdXMiLCJhcnRpY2xlSWQiOjYyNzI0NDEsImNhZmVUeXBlIjoiQ0FGRV9VUkwiLCJpc3N1ZWRBdCI6MTc5ODI5ODgwMzcxNn0.KtEAo0FYS94jr8iTZy33Ho963BqFZpQxoWZGa50n_-k",
+     "domain": "cafe.naver.com",
+     "title": "[꿀팁] 2026년 12월 파킹통장 금리 비교 - 1금융권·저축은행 최고금리와 1,000만 원 세후 이자",
+     "type": "community"
+    },
+    {
+     "url": "https://blog.naver.com/jta_akataro/224512813119",
+     "domain": "blog.naver.com",
+     "title": "“1,000만 원 한 달 맡기면?” 파킹통장 금리비교, OK저축은행·케이뱅크·카카오뱅크 세후 이자",
+     "type": "portal"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "model_id": "serpapi/naver-ai-overview",
+   "measured_at": "2026-12-26T15:26:49.025+00:00",
+   "week_start": "2026-12-27",
+   "route": "direct",
+   "search_location": null,
+   "response_text": "파킹통장에서 높은 이자를 받기 위해서는 단순히 최고 금리가 높은 상품을 선택하기보다, 본인이 예치할 금액에 따라 금리가 적용되는 구간과 우대 조건을 꼼꼼히 확인하는 것이 중요합니다.\n\n### 금액 구간별 추천 파킹통장 비교[1] [8]\n\n| 구분 | 추천 상품 | 주요 특징 |\n|---|---|---|\n| 1,000만 원 이하 (소액) | HB저축은행 하루플러스 | 우대 조건 없이 1,000만 원 기준 1년 세후 이자 346,860원 |\n| 3,000만 원 \\~ 5,000만 원 (목돈) | 다올저축은행 Fi 쌈짓돈Ⅲ | 3,000만 원 기준 1년 세후 이자 900,990원 |\n| 1,000만 원 기준 (일반) | 우리금융저축은행 첫번째 저축예금 | 1,000만 원 기준 1년 세후 이자 약 296,100원 |\n\n### 파킹통장 선택 시 유의사항\n\n*   최고 금리는 보통 소액 한도나 특정 우대 조건을 충족했을 때만 적용되므로, 전체 금액에 대한 평균 이자율을 확인해야 합니다.[1] [5]\n*   파킹통장은 정기예금과 달리 자유로운 입출금이 가능하지만, 1년 이상 묶어둘 목돈이라면 정기예금이 더 유리할 수 있습니다.[6]\n*   저축은행 파킹통장도 금융회사당 원금과 이자를 합쳐 1억 원까지 예금자보호가 적용됩니다.[6] [9]\n*   파킹통장의 금리는 기준금리 변동에 따라 수시로 변경되므로, 가입 시점의 공시 금리를 반드시 재확인해야 합니다.[6] [9]",
+   "entities": [
+    {
+     "id": "41262098-a7e1-4058-ac63-112b93ae6fd6",
+     "slug": "hb저축은행",
+     "name": "HB저축은행",
+     "rank": 1,
+     "role": "answer"
+    },
+    {
+     "id": "97337a7b-ce96-425e-afbf-447531bc2fc6",
+     "slug": "다올저축은행",
+     "name": "다올저축은행",
+     "rank": 3,
+     "role": "answer"
+    },
+    {
+     "id": "d4872fea-aedf-48ef-8d61-86ea46b1c505",
+     "slug": "우리금융저축은행",
+     "name": "우리금융저축은행",
+     "rank": 5,
+     "role": "answer"
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://blog.naver.com/neoshift100/224498201952",
+     "domain": "blog.naver.com",
+     "title": "지금 1,000만 원 어디에 넣을까? 7.7% 함정 피하는 파킹통장 실제 이자 순위 (2026.12)",
+     "type": "portal"
+    },
+    {
+     "url": "https://blog.naver.com/more_eun/224521743854",
+     "domain": "blog.naver.com",
+     "title": "2026년 12월 파킹통장 금리 비교 ㅣ 최고 7% 함정과 1,000만 원 실제 이자",
+     "type": "portal"
+    },
+    {
+     "url": "https://blog.naver.com/dasda-105/224502695579",
+     "domain": "blog.naver.com",
+     "title": "파킹통장 뜻, 잠깐 세워두는 돈에도 이자가 붙는 통장 (고를 때 5가지 체크)",
+     "type": "portal"
+    },
+    {
+     "url": "https://blog.naver.com/dumokdoge/224503410794",
+     "domain": "blog.naver.com",
+     "title": "파킹통장추천, 300만원을 두 곳에 쪼개면 이자가 얼마나 더 붙을까?",
+     "type": "portal"
+    },
+    {
+     "url": "https://blog.naver.com/walletecon/224496485966",
+     "domain": "blog.naver.com",
+     "title": "파킹통장 금리 비교, 1,000만 원 넣으면 한 달 이자 얼마",
+     "type": "portal"
+    }
+   ],
+   "status": "ok"
+  }
+ ],
+ "cells_4w": {
+  "from_week": "2026-12-06",
+  "to_week": "2026-12-27",
+  "cells": [
+   {
+    "entity_id": "00e39b44-ff2c-4691-b2d8-60ae1cdcffb6",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "0552173c-c328-4013-8a1c-f84bc39b3836",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "108d4295-d658-4374-822b-13a4d9e00201",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "12bcecc7-1704-40cd-bd05-4ca0b1105181",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "15600ea9-9a8c-4597-82d1-c97f813c5538",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 17,
+    "cited": null
+   },
+   {
+    "entity_id": "29953ef5-69c7-4b60-9639-dc1921742de8",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 5,
+    "cited": null
+   },
+   {
+    "entity_id": "3c0c7589-62b3-40c6-b06a-ce2061e1a827",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 6,
+    "cited": null
+   },
+   {
+    "entity_id": "41262098-a7e1-4058-ac63-112b93ae6fd6",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 3,
+    "cited": null
+   },
+   {
+    "entity_id": "4c9cd6ee-3039-42c5-a3c4-dfe6f8085d94",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 12.75,
+    "cited": null
+   },
+   {
+    "entity_id": "606eeb6d-0ccf-4366-ba6e-f726bc99c9b5",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "6eadaf5a-93f3-40a6-9d72-552b34e5c85a",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 10,
+    "cited": null
+   },
+   {
+    "entity_id": "856ac8ea-0fbb-4938-9961-c7866f905383",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "97337a7b-ce96-425e-afbf-447531bc2fc6",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 1.5,
+    "cited": null
+   },
+   {
+    "entity_id": "a49055f8-dfb0-416f-957a-6f2eb7d31138",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "a5b94d03-0382-4e7e-950d-7688a4333439",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 11,
+    "cited": null
+   },
+   {
+    "entity_id": "b554f02f-e316-40bb-8b52-03f9911a8d04",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "b5e3a152-67df-4016-9dc3-d815af9bab87",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 12.33,
+    "cited": null
+   },
+   {
+    "entity_id": "baa2c475-d53e-4527-a129-77993ea86800",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 5,
+    "cited": null
+   },
+   {
+    "entity_id": "bc49ff12-d3d8-42d5-8b15-19d79c00bc9c",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "bcbb7288-7192-4e45-8ef4-1ec86c3cb06f",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 10,
+    "cited": null
+   },
+   {
+    "entity_id": "c8dbcdbf-682f-41e8-84c1-5126919b7f09",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 7,
+    "cited": null
+   },
+   {
+    "entity_id": "cd526481-cb06-4376-8182-6acb7403a602",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 14.33,
+    "cited": null
+   },
+   {
+    "entity_id": "d2309268-e0fe-416b-aecf-5b8684addbaa",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "d4872fea-aedf-48ef-8d61-86ea46b1c505",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "d5c4ab0d-abcc-4511-b0c4-2d3e9be950d4",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "dbaabf8c-3c2d-46be-872b-b426ea00299e",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "e984b890-134d-4fa1-9120-7ba3f15a9a01",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "fa6ae7f1-ab30-42a3-874d-81be5bf5568c",
+    "model_id": "anthropic/claude-haiku-5.5",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "00e39b44-ff2c-4691-b2d8-60ae1cdcffb6",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "0552173c-c328-4013-8a1c-f84bc39b3836",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "108d4295-d658-4374-822b-13a4d9e00201",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "12bcecc7-1704-40cd-bd05-4ca0b1105181",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "15600ea9-9a8c-4597-82d1-c97f813c5538",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "29953ef5-69c7-4b60-9639-dc1921742de8",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "3c0c7589-62b3-40c6-b06a-ce2061e1a827",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 1.5,
+    "cited": null
+   },
+   {
+    "entity_id": "41262098-a7e1-4058-ac63-112b93ae6fd6",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 7,
+    "cited": null
+   },
+   {
+    "entity_id": "4c9cd6ee-3039-42c5-a3c4-dfe6f8085d94",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 10,
+    "cited": null
+   },
+   {
+    "entity_id": "606eeb6d-0ccf-4366-ba6e-f726bc99c9b5",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "6eadaf5a-93f3-40a6-9d72-552b34e5c85a",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 6,
+    "cited": null
+   },
+   {
+    "entity_id": "856ac8ea-0fbb-4938-9961-c7866f905383",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "97337a7b-ce96-425e-afbf-447531bc2fc6",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 3.67,
+    "cited": null
+   },
+   {
+    "entity_id": "a49055f8-dfb0-416f-957a-6f2eb7d31138",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "a5b94d03-0382-4e7e-950d-7688a4333439",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "b554f02f-e316-40bb-8b52-03f9911a8d04",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 17,
+    "cited": null
+   },
+   {
+    "entity_id": "b5e3a152-67df-4016-9dc3-d815af9bab87",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 9.75,
+    "cited": null
+   },
+   {
+    "entity_id": "baa2c475-d53e-4527-a129-77993ea86800",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 3,
+    "cited": null
+   },
+   {
+    "entity_id": "bc49ff12-d3d8-42d5-8b15-19d79c00bc9c",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 6,
+    "cited": null
+   },
+   {
+    "entity_id": "bcbb7288-7192-4e45-8ef4-1ec86c3cb06f",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "c8dbcdbf-682f-41e8-84c1-5126919b7f09",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "cd526481-cb06-4376-8182-6acb7403a602",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 8.5,
+    "cited": null
+   },
+   {
+    "entity_id": "d2309268-e0fe-416b-aecf-5b8684addbaa",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 13.67,
+    "cited": null
+   },
+   {
+    "entity_id": "d4872fea-aedf-48ef-8d61-86ea46b1c505",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "d5c4ab0d-abcc-4511-b0c4-2d3e9be950d4",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 15,
+    "cited": null
+   },
+   {
+    "entity_id": "dbaabf8c-3c2d-46be-872b-b426ea00299e",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "e984b890-134d-4fa1-9120-7ba3f15a9a01",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 11,
+    "cited": null
+   },
+   {
+    "entity_id": "fa6ae7f1-ab30-42a3-874d-81be5bf5568c",
+    "model_id": "google/gemini-3.5-flash-lite",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "00e39b44-ff2c-4691-b2d8-60ae1cdcffb6",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "0552173c-c328-4013-8a1c-f84bc39b3836",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "108d4295-d658-4374-822b-13a4d9e00201",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "12bcecc7-1704-40cd-bd05-4ca0b1105181",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "15600ea9-9a8c-4597-82d1-c97f813c5538",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "29953ef5-69c7-4b60-9639-dc1921742de8",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "3c0c7589-62b3-40c6-b06a-ce2061e1a827",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "41262098-a7e1-4058-ac63-112b93ae6fd6",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 3.67,
+    "cited": null
+   },
+   {
+    "entity_id": "4c9cd6ee-3039-42c5-a3c4-dfe6f8085d94",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "606eeb6d-0ccf-4366-ba6e-f726bc99c9b5",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "6eadaf5a-93f3-40a6-9d72-552b34e5c85a",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "856ac8ea-0fbb-4938-9961-c7866f905383",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "97337a7b-ce96-425e-afbf-447531bc2fc6",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 2,
+    "cited": null
+   },
+   {
+    "entity_id": "a49055f8-dfb0-416f-957a-6f2eb7d31138",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "a5b94d03-0382-4e7e-950d-7688a4333439",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "b554f02f-e316-40bb-8b52-03f9911a8d04",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "b5e3a152-67df-4016-9dc3-d815af9bab87",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "baa2c475-d53e-4527-a129-77993ea86800",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 1,
+    "cited": null
+   },
+   {
+    "entity_id": "bc49ff12-d3d8-42d5-8b15-19d79c00bc9c",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "bcbb7288-7192-4e45-8ef4-1ec86c3cb06f",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "c8dbcdbf-682f-41e8-84c1-5126919b7f09",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "cd526481-cb06-4376-8182-6acb7403a602",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "d2309268-e0fe-416b-aecf-5b8684addbaa",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "d4872fea-aedf-48ef-8d61-86ea46b1c505",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "d5c4ab0d-abcc-4511-b0c4-2d3e9be950d4",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "dbaabf8c-3c2d-46be-872b-b426ea00299e",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "e984b890-134d-4fa1-9120-7ba3f15a9a01",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "fa6ae7f1-ab30-42a3-874d-81be5bf5568c",
+    "model_id": "openai/gpt-6-luna",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "00e39b44-ff2c-4691-b2d8-60ae1cdcffb6",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 15,
+    "cited": null
+   },
+   {
+    "entity_id": "0552173c-c328-4013-8a1c-f84bc39b3836",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 9,
+    "cited": null
+   },
+   {
+    "entity_id": "108d4295-d658-4374-822b-13a4d9e00201",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 15,
+    "cited": null
+   },
+   {
+    "entity_id": "12bcecc7-1704-40cd-bd05-4ca0b1105181",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 13,
+    "cited": null
+   },
+   {
+    "entity_id": "15600ea9-9a8c-4597-82d1-c97f813c5538",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 8,
+    "cited": null
+   },
+   {
+    "entity_id": "29953ef5-69c7-4b60-9639-dc1921742de8",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "3c0c7589-62b3-40c6-b06a-ce2061e1a827",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 4.5,
+    "cited": null
+   },
+   {
+    "entity_id": "41262098-a7e1-4058-ac63-112b93ae6fd6",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 9,
+    "cited": null
+   },
+   {
+    "entity_id": "4c9cd6ee-3039-42c5-a3c4-dfe6f8085d94",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 17,
+    "cited": null
+   },
+   {
+    "entity_id": "606eeb6d-0ccf-4366-ba6e-f726bc99c9b5",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 7.5,
+    "cited": null
+   },
+   {
+    "entity_id": "6eadaf5a-93f3-40a6-9d72-552b34e5c85a",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 3,
+    "cited": null
+   },
+   {
+    "entity_id": "856ac8ea-0fbb-4938-9961-c7866f905383",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 17,
+    "cited": null
+   },
+   {
+    "entity_id": "97337a7b-ce96-425e-afbf-447531bc2fc6",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 7,
+    "cited": null
+   },
+   {
+    "entity_id": "a49055f8-dfb0-416f-957a-6f2eb7d31138",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 18,
+    "cited": null
+   },
+   {
+    "entity_id": "a5b94d03-0382-4e7e-950d-7688a4333439",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "b554f02f-e316-40bb-8b52-03f9911a8d04",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "b5e3a152-67df-4016-9dc3-d815af9bab87",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "baa2c475-d53e-4527-a129-77993ea86800",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 1,
+    "cited": null
+   },
+   {
+    "entity_id": "bc49ff12-d3d8-42d5-8b15-19d79c00bc9c",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "bcbb7288-7192-4e45-8ef4-1ec86c3cb06f",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "c8dbcdbf-682f-41e8-84c1-5126919b7f09",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "cd526481-cb06-4376-8182-6acb7403a602",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 19,
+    "cited": null
+   },
+   {
+    "entity_id": "d2309268-e0fe-416b-aecf-5b8684addbaa",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 9.33,
+    "cited": null
+   },
+   {
+    "entity_id": "d4872fea-aedf-48ef-8d61-86ea46b1c505",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "d5c4ab0d-abcc-4511-b0c4-2d3e9be950d4",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "dbaabf8c-3c2d-46be-872b-b426ea00299e",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 11,
+    "cited": null
+   },
+   {
+    "entity_id": "e984b890-134d-4fa1-9120-7ba3f15a9a01",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 6.5,
+    "cited": null
+   },
+   {
+    "entity_id": "fa6ae7f1-ab30-42a3-874d-81be5bf5568c",
+    "model_id": "serpapi/google-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 16,
+    "cited": null
+   },
+   {
+    "entity_id": "00e39b44-ff2c-4691-b2d8-60ae1cdcffb6",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "0552173c-c328-4013-8a1c-f84bc39b3836",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "108d4295-d658-4374-822b-13a4d9e00201",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "12bcecc7-1704-40cd-bd05-4ca0b1105181",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "15600ea9-9a8c-4597-82d1-c97f813c5538",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 13,
+    "cited": null
+   },
+   {
+    "entity_id": "29953ef5-69c7-4b60-9639-dc1921742de8",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "3c0c7589-62b3-40c6-b06a-ce2061e1a827",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 5.67,
+    "cited": null
+   },
+   {
+    "entity_id": "41262098-a7e1-4058-ac63-112b93ae6fd6",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 4.5,
+    "cited": null
+   },
+   {
+    "entity_id": "4c9cd6ee-3039-42c5-a3c4-dfe6f8085d94",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 13.5,
+    "cited": null
+   },
+   {
+    "entity_id": "606eeb6d-0ccf-4366-ba6e-f726bc99c9b5",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 5,
+    "cited": null
+   },
+   {
+    "entity_id": "6eadaf5a-93f3-40a6-9d72-552b34e5c85a",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 4,
+    "mean_rank": 4.5,
+    "cited": null
+   },
+   {
+    "entity_id": "856ac8ea-0fbb-4938-9961-c7866f905383",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "97337a7b-ce96-425e-afbf-447531bc2fc6",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 7,
+    "cited": null
+   },
+   {
+    "entity_id": "a49055f8-dfb0-416f-957a-6f2eb7d31138",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "a5b94d03-0382-4e7e-950d-7688a4333439",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "b554f02f-e316-40bb-8b52-03f9911a8d04",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "b5e3a152-67df-4016-9dc3-d815af9bab87",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 10,
+    "cited": null
+   },
+   {
+    "entity_id": "baa2c475-d53e-4527-a129-77993ea86800",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 3,
+    "mean_rank": 1,
+    "cited": null
+   },
+   {
+    "entity_id": "bc49ff12-d3d8-42d5-8b15-19d79c00bc9c",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "bcbb7288-7192-4e45-8ef4-1ec86c3cb06f",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "c8dbcdbf-682f-41e8-84c1-5126919b7f09",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "cd526481-cb06-4376-8182-6acb7403a602",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 2,
+    "mean_rank": 12.5,
+    "cited": null
+   },
+   {
+    "entity_id": "d2309268-e0fe-416b-aecf-5b8684addbaa",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "d4872fea-aedf-48ef-8d61-86ea46b1c505",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 11,
+    "cited": null
+   },
+   {
+    "entity_id": "d5c4ab0d-abcc-4511-b0c4-2d3e9be950d4",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "dbaabf8c-3c2d-46be-872b-b426ea00299e",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "e984b890-134d-4fa1-9120-7ba3f15a9a01",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "fa6ae7f1-ab30-42a3-874d-81be5bf5568c",
+    "model_id": "serpapi/naver-ai-mode",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "00e39b44-ff2c-4691-b2d8-60ae1cdcffb6",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "0552173c-c328-4013-8a1c-f84bc39b3836",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 3,
+    "cited": null
+   },
+   {
+    "entity_id": "108d4295-d658-4374-822b-13a4d9e00201",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "12bcecc7-1704-40cd-bd05-4ca0b1105181",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "15600ea9-9a8c-4597-82d1-c97f813c5538",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "29953ef5-69c7-4b60-9639-dc1921742de8",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "3c0c7589-62b3-40c6-b06a-ce2061e1a827",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "41262098-a7e1-4058-ac63-112b93ae6fd6",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 1,
+    "cited": null
+   },
+   {
+    "entity_id": "4c9cd6ee-3039-42c5-a3c4-dfe6f8085d94",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 5,
+    "cited": null
+   },
+   {
+    "entity_id": "606eeb6d-0ccf-4366-ba6e-f726bc99c9b5",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 1,
+    "cited": null
+   },
+   {
+    "entity_id": "6eadaf5a-93f3-40a6-9d72-552b34e5c85a",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "856ac8ea-0fbb-4938-9961-c7866f905383",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "97337a7b-ce96-425e-afbf-447531bc2fc6",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 3,
+    "cited": null
+   },
+   {
+    "entity_id": "a49055f8-dfb0-416f-957a-6f2eb7d31138",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "a5b94d03-0382-4e7e-950d-7688a4333439",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "b554f02f-e316-40bb-8b52-03f9911a8d04",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "b5e3a152-67df-4016-9dc3-d815af9bab87",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "baa2c475-d53e-4527-a129-77993ea86800",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "bc49ff12-d3d8-42d5-8b15-19d79c00bc9c",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "bcbb7288-7192-4e45-8ef4-1ec86c3cb06f",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "c8dbcdbf-682f-41e8-84c1-5126919b7f09",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "cd526481-cb06-4376-8182-6acb7403a602",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 7,
+    "cited": null
+   },
+   {
+    "entity_id": "d2309268-e0fe-416b-aecf-5b8684addbaa",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "d4872fea-aedf-48ef-8d61-86ea46b1c505",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 1,
+    "mean_rank": 5,
+    "cited": null
+   },
+   {
+    "entity_id": "d5c4ab0d-abcc-4511-b0c4-2d3e9be950d4",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "dbaabf8c-3c2d-46be-872b-b426ea00299e",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "e984b890-134d-4fa1-9120-7ba3f15a9a01",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   },
+   {
+    "entity_id": "fa6ae7f1-ab30-42a3-874d-81be5bf5568c",
+    "model_id": "serpapi/naver-ai-overview",
+    "trials": 4,
+    "mentions": 0,
+    "mean_rank": null,
+    "cited": null
+   }
+  ]
+ },
+ "entities": [
+  {
+   "id": "00e39b44-ff2c-4691-b2d8-60ae1cdcffb6",
+   "slug": "한국증권금융",
+   "name": "한국증권금융"
+  },
+  {
+   "id": "12bcecc7-1704-40cd-bd05-4ca0b1105181",
+   "slug": "키움저축은행",
+   "name": "키움저축은행"
+  },
+  {
+   "id": "15600ea9-9a8c-4597-82d1-c97f813c5538",
+   "slug": "애큐온저축은행",
+   "name": "애큐온저축은행"
+  },
+  {
+   "id": "29953ef5-69c7-4b60-9639-dc1921742de8",
+   "slug": "참저축은행",
+   "name": "참저축은행"
+  },
+  {
+   "id": "3c0c7589-62b3-40c6-b06a-ce2061e1a827",
+   "slug": "ok저축은행",
+   "name": "OK저축은행"
+  },
+  {
+   "id": "41262098-a7e1-4058-ac63-112b93ae6fd6",
+   "slug": "hb저축은행",
+   "name": "HB저축은행"
+  },
+  {
+   "id": "4c9cd6ee-3039-42c5-a3c4-dfe6f8085d94",
+   "slug": "카카오뱅크",
+   "name": "카카오뱅크"
+  },
+  {
+   "id": "606eeb6d-0ccf-4366-ba6e-f726bc99c9b5",
+   "slug": "광주은행",
+   "name": "광주은행"
+  },
+  {
+   "id": "6eadaf5a-93f3-40a6-9d72-552b34e5c85a",
+   "slug": "교보sbi저축은행",
+   "name": "교보SBI저축은행"
+  },
+  {
+   "id": "97337a7b-ce96-425e-afbf-447531bc2fc6",
+   "slug": "다올저축은행",
+   "name": "다올저축은행"
+  },
+  {
+   "id": "a5b94d03-0382-4e7e-950d-7688a4333439",
+   "slug": "ibk저축은행",
+   "name": "IBK저축은행"
+  },
+  {
+   "id": "b5e3a152-67df-4016-9dc3-d815af9bab87",
+   "slug": "토스뱅크",
+   "name": "토스뱅크"
+  },
+  {
+   "id": "baa2c475-d53e-4527-a129-77993ea86800",
+   "slug": "kb저축은행",
+   "name": "KB저축은행"
+  },
+  {
+   "id": "bc49ff12-d3d8-42d5-8b15-19d79c00bc9c",
+   "slug": "db저축은행",
+   "name": "DB저축은행"
+  },
+  {
+   "id": "bcbb7288-7192-4e45-8ef4-1ec86c3cb06f",
+   "slug": "신한저축은행",
+   "name": "신한저축은행"
+  },
+  {
+   "id": "cd526481-cb06-4376-8182-6acb7403a602",
+   "slug": "케이뱅크",
+   "name": "케이뱅크"
+  },
+  {
+   "id": "d2309268-e0fe-416b-aecf-5b8684addbaa",
+   "slug": "전북은행",
+   "name": "전북은행"
+  },
+  {
+   "id": "d4872fea-aedf-48ef-8d61-86ea46b1c505",
+   "slug": "우리금융저축은행",
+   "name": "우리금융저축은행"
+  },
+  {
+   "id": "dbaabf8c-3c2d-46be-872b-b426ea00299e",
+   "slug": "jt저축은행",
+   "name": "JT저축은행"
+  },
+  {
+   "id": "0552173c-c328-4013-8a1c-f84bc39b3836",
+   "slug": "bnk경남은행",
+   "name": "BNK경남은행"
+  },
+  {
+   "id": "108d4295-d658-4374-822b-13a4d9e00201",
+   "slug": "하나증권",
+   "name": "하나증권"
+  },
+  {
+   "id": "856ac8ea-0fbb-4938-9961-c7866f905383",
+   "slug": "신한투자증권",
+   "name": "신한투자증권"
+  },
+  {
+   "id": "a49055f8-dfb0-416f-957a-6f2eb7d31138",
+   "slug": "naver-pay",
+   "name": "Naver Pay"
+  },
+  {
+   "id": "b554f02f-e316-40bb-8b52-03f9911a8d04",
+   "slug": "bankboard-kr",
+   "name": "bankboard.kr"
+  },
+  {
+   "id": "c8dbcdbf-682f-41e8-84c1-5126919b7f09",
+   "slug": "모아저축은행",
+   "name": "모아저축은행"
+  },
+  {
+   "id": "d5c4ab0d-abcc-4511-b0c4-2d3e9be950d4",
+   "slug": "뱅크샐러드",
+   "name": "뱅크샐러드"
+  },
+  {
+   "id": "e984b890-134d-4fa1-9120-7ba3f15a9a01",
+   "slug": "sc제일은행",
+   "name": "SC제일은행"
+  },
+  {
+   "id": "fa6ae7f1-ab30-42a3-874d-81be5bf5568c",
+   "slug": "키움증권",
+   "name": "키움증권"
+  }
+ ]
+}
