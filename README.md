@@ -18,7 +18,7 @@ AI에게 금리 높은 예금을 물어보고 답에 나온 숫자를 믿고 가
 3. `scripts/report.py`: 답변에서 "어느 은행이 연 몇 %"를 뽑아 공시와 맞추고 `reports/<측정 주>.md`와 `.json`을 씁니다.
 4. `scripts/build_site.py`: 대조 결과와 공시 금리로 정적 사이트를 `site/`에 만듭니다. 첫 화면, 은행별, AI별, 주별 페이지가 나옵니다.
 
-판정은 여섯 가지입니다: 공시와 같음, 같은 상품인데 공시와 다름, 공시 목록에서 상품을 못 찾음, 공시에 은행 없음, 은행을 못 짚음, 공시 범위 밖(파킹통장).
+판정은 일곱 가지입니다: 공시와 같음, 같은 상품인데 공시와 다름, 공시 목록에서 상품을 못 찾음, 상품·기간 등 확인 필요, 공시에 은행 없음, 은행을 못 짚음, 공시 범위 밖(파킹통장).
 
 ## 실행
 
@@ -30,6 +30,7 @@ export FINLIFE_API_KEY=...   # https://finlife.fss.or.kr 오픈 API 인증키
 python scripts/collect_genrank.py
 python scripts/collect_finlife.py
 python scripts/report.py
+# 재검증: python scripts/report.py --week 2026-12-27 --disclosure-date 2026-12-28
 python scripts/build_site.py
 node scripts/og.cjs          # 페이지별 공유 그림. playwright 가 있어야 합니다
 python -m unittest discover -s tests
@@ -46,7 +47,7 @@ GitHub Actions(`.github/workflows/collect.yml`)가 매주 월요일 09:30 KST에
 
 ## 알아 둘 점
 
-- 금리 주장은 규칙으로 뽑습니다. 문장이 복잡하면 은행을 못 짚거나 잘못 짚을 수 있어, 보고서에 원문 문장을 함께 적습니다.
+- 금리 주장은 은행별 구간으로 나누어 규칙으로 뽑습니다. 같은 은행·상품·기간을 확인했을 때만 같음/다름으로 판정하고, 조건이 부족하면 확인 필요로 남깁니다. 문장이 복잡하면 은행을 못 짚거나 잘못 짚을 수 있어, 보고서에 원문 문장을 함께 적습니다.
 - 답변은 질문마다 AI 6곳, 주 1회입니다. 통계가 아닌 "이번 주 답변 몇 건"으로 읽어야 합니다.
 - 금감원 공시는 정기예금과 적금을 다룹니다. 파킹통장 금리는 대조하지 않습니다.
 - 공시에는 은행이 등록한 상품만 있습니다. AI가 말한 상품을 공시에서 못 찾으면 "다름"이 아닌 "못 찾음"으로 셉니다.

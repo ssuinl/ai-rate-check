@@ -184,10 +184,14 @@ def same_table(claims):
 
 def unchecked_table(claims):
     why = {"not_listed": "공시 목록에서 이 상품을 찾지 못함", "no_disclosure": "은행·저축은행 공시에 없는 곳",
-           "no_bank": "어느 은행의 금리인지 문장에 없음"}
+           "no_bank": "어느 은행의 금리인지 확인하지 못함", "uncertain": "상품 또는 만기 등 비교 조건 확인 필요",
+           "out_of_scope": "공시 범위 밖(파킹통장)"}
+    reason = {"multiple_products": "복수 상품", "product_unconfirmed": "상품명 미확인",
+              "term_unconfirmed": "만기 미확인", "term_not_listed": "해당 만기 공시 없음", "rate_unavailable": "공시 금리 없음"}
     rows = "".join(
         f"<tr><td>{genrank_cell(c, c['bank'] or '은행 이름 없음')}</td><td class='n'>{pct(c['rate'])}</td>"
-        f"<td>{e(c['model'])}</td><td>{why[c['check']['verdict']]}</td></tr>" for c in claims)
+        f"<td>{e(c['model'])}</td><td>{reason.get(c['check'].get('reason'), why[c['check']['verdict']])}"
+        f"<details><summary>AI가 쓴 문장 보기</summary><blockquote>{e(c['text'])}</blockquote></details></td></tr>" for c in claims)
     return (f'<div class="scroll"><table><thead><tr><th>은행</th><th class="n">AI가 말한 금리</th>'
             f'<th>말한 AI</th><th>맞춰 보지 못한 까닭</th></tr></thead><tbody>{rows}</tbody></table></div>')
 
@@ -213,7 +217,7 @@ def split(claims):
         by.setdefault(c["check"]["verdict"], []).append(c)
     differ = sorted(by.get("differ", []), key=lambda c: -abs(c["check"]["diff"]))
     same = by.get("match", [])
-    unchecked = by.get("not_listed", []) + by.get("no_disclosure", []) + by.get("no_bank", [])
+    unchecked = by.get("not_listed", []) + by.get("no_disclosure", []) + by.get("no_bank", []) + by.get("uncertain", []) + by.get("out_of_scope", [])
     return differ, same, unchecked
 
 
@@ -240,13 +244,14 @@ def week_body(rep, rows, names, is_latest):
            f'<p class="lead">AI 6곳에 “{e(q)}”라고 물었을 때 답에 나온 금리를 금융감독원 공시와 하나씩 맞춰 봤습니다. '
            f'AI가 알려 준 금리로 가입하기 전에 오늘 공시와 같은지 확인하세요.</p>',
            f'<p class="stamp-date">AI 답변은 <a href="{GENRANK}/c/{CFG["category"]}">GenRank.com</a>의 {day(week)} 주 측정, '
-           f'공시는 {day(disclosed)}에 조회했습니다.</p>']
+           f'공시는 {day(disclosed)}에 조회했습니다.</p>',
+           f'<p class="note">금리 주장 {len(rep["claims"])}개 중 비교 조건을 확인한 것은 {checked}개, 확인하지 못한 것은 {len(unchecked)}개입니다.</p>']
     if differ:
         out += [f'<h2>공시와 다른 금리 {len(differ)}개</h2>',
-                '<p class="note">같은 은행의 같은 상품을 견준 것입니다. 차이가 큰 것부터 적었습니다.</p>',
+                '<p class="note">같은 은행·상품·기간을 견준 것입니다. 금리 종류를 밝히지 않은 경우 기본/최고 금리 모두 비교합니다. 차이가 큰 것부터 적었습니다.</p>',
                 amount_box(), '<ol class="ledger">' + "".join(differ_item(c) for c in differ) + "</ol>"]
     else:
-        out.append('<p class="empty">이번 주에는 공시와 다른 금리가 없었습니다. 다음 측정은 일요일에 있습니다.</p>')
+        out.append('<p class="empty">이번 주에 조건을 확인해 비교한 결과 중 불일치는 없었습니다. 비교 조건을 확인하지 못한 금리는 아래에 따로 표시합니다.</p>')
     if is_latest:
         out += ['<h2>공시에서 금리가 높은 12개월 정기예금</h2>',
                 f'<p class="note">{day(disclosed)} 조회. 조건 없이 받는 기본금리 순입니다. 은행 이름을 누르면 그 은행의 공시 금리와 AI가 말한 금리가 함께 나옵니다.</p>',
@@ -255,7 +260,7 @@ def week_body(rep, rows, names, is_latest):
         out += [f'<h2>공시와 같은 금리 {len(same)}개</h2>', same_table(same)]
     if unchecked:
         out += [f'<h2>맞춰 보지 못한 금리 {len(unchecked)}개</h2>',
-                '<p class="note">금융감독원 공시에는 은행이 고른 상품만 올라옵니다. 여기 있는 금리는 틀렸다는 뜻이 아니고, 견줄 공시를 찾지 못했다는 뜻입니다.</p>',
+                '<p class="note">금융감독원 공시에는 은행이 고른 상품만 올라옵니다. 여기 있는 금리는 틀렸다는 뜻이 아니고, 견줄 공시 또는 비교 조건을 확인하지 못했다는 뜻입니다.</p>',
                 unchecked_table(unchecked)]
     return "\n".join(out), (len(differ), checked), (og_pair(differ[0]) if differ else None)
 
@@ -336,9 +341,9 @@ METHOD = """<h1>금리를 맞춰 본 방법</h1>
 </ul>
 <h2>판정</h2>
 <ul class="plain">
-<li>공시와 같음: 문장이 말한 상품의 공시 금리와 숫자가 같습니다. 상품 이름이 없으면 그 은행의 공시 금리 가운데 같은 숫자가 있는지 봅니다.</li>
-<li>공시와 다름: 문장이 이름을 댄 상품이 공시에 있는데 금리가 다릅니다. 기간을 밝히지 않은 금리는 12개월 공시와 견줍니다.</li>
-<li>맞춰 보지 못함: 공시 목록에서 그 상품을 찾지 못했거나, 증권사나 신협처럼 이 공시에 없는 곳이거나, 문장에 은행 이름이 없습니다. 틀렸다는 뜻이 아닙니다.</li>
+<li>공시와 같음: 같은 은행·상품·기간의 공시 금리와 숫자가 같습니다. 금리 종류를 밝히지 않으면 기본·최고 금리를 함께 살펴봅니다.</li>
+<li>공시와 다름: 같은 은행·상품·기간의 공시 금리와 다릅니다. 기간을 밝히지 않거나 확인할 수 없으면 단정하지 않습니다.</li>
+<li>맞춰 보지 못함: 공시 목록에서 그 상품을 찾지 못했거나, 증권사나 신협처럼 이 공시에 없는 곳이거나, 은행 이름을 확인하지 못했거나, 상품·기간 등 비교 조건이 불명확한 경우입니다. 틀렸다는 뜻이 아닙니다.</li>
 </ul>
 <h2>알아 둘 점</h2>
 <ul class="plain">
@@ -404,11 +409,11 @@ def main():
         b, (d, c), og = ai_page(m, models[m], rep)
         urls.append(page(f"ai/{model_slug(m)}/", f"{m}가 말한 예적금 금리 {c}개 중 {d}개가 공시와 다름 | {SITE['name']}",
                          f"{day(week)} 주에 {m}가 답한 예적금 금리를 금융감독원 공시와 맞춰 본 결과입니다.", b, week, og))
-        rows_ai += f"<tr><td><a href='{href('ai/' + model_slug(m) + '/')}'>{e(m)}</a></td><td class='n'>{c - d}</td><td class='n'>{d}</td></tr>"
+        rows_ai += f"<tr><td><a href='{href('ai/' + model_slug(m) + '/')}'>{e(m)}</a></td><td class='n'>{c - d}</td><td class='n'>{d}</td><td class='n'>{len(models[m])-c}</td></tr>"
     urls.append(page("ai/", f"AI별로 본 금리 대조 | {SITE['name']}",
                      f"{day(week)} 주에 AI 서비스마다 말한 예적금 금리가 공시와 같았는지 건수로 봅니다.",
                      "<h1>AI별로 보기</h1><p class='lead'>한 주에 답변 한 건씩이므로 순위로 읽지 마세요.</p>"
-                     f"<div class='scroll'><table><thead><tr><th>AI</th><th class='n'>공시와 같음</th><th class='n'>공시와 다름</th></tr></thead><tbody>{rows_ai}</tbody></table></div>", week))
+                     f"<div class='scroll'><table><thead><tr><th>AI</th><th class='n'>공시와 같음</th><th class='n'>공시와 다름</th><th class='n'>확인하지 못함</th></tr></thead><tbody>{rows_ai}</tbody></table></div>", week))
 
     urls.append(page("method/", f"금리를 맞춰 본 방법 | {SITE['name']}",
                      "AI 답변에서 금리 문장을 찾고 금융감독원 공시와 견주는 방법, 판정 기준, 한계를 적었습니다.",

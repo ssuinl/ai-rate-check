@@ -49,8 +49,10 @@ def _named(text, cand):
     hits = {r["name_key"] for r in cand if len(r["name_key"]) >= 4 and r["name_key"] in t}
     if not hits:
         return []
-    longest = max(len(k) for k in hits)
-    return [r for r in cand if r["name_key"] in hits and len(r["name_key"]) == longest]
+    # 짧은 이름이 긴 이름에 포함된 경우만 제거한다. 서로 다른 상품 두 개가
+    # 나온 문장을 가장 긴 이름 하나에 몰아주지 않는다.
+    hits = {k for k in hits if not any(k != other and k in other for other in hits)}
+    return [r for r in cand if r["name_key"] in hits]
 
 
 def _nearest(claim, cand):
@@ -71,10 +73,10 @@ def _nearest(claim, cand):
 def check(claim, rows):
     """주장 하나의 판정.
 
-    match: 공시에 같은 수치가 있다. 문장에 공시 상품 이름이 있으면 그 상품에서, 없으면 그 은행의 공시 전체에서 찾는다.
-    differ: 문장이 이름을 댄 상품이 공시에 있는데 금리가 다르다(공시 금리와 차이를 함께 준다).
-    not_listed: 그 은행은 공시에 있지만, 문장이 말한 상품을 공시 목록에서 찾지 못했고 같은 수치도 없다.
-                공시에는 은행이 고른 일부 상품만 올라오므로 AI가 틀렸다는 뜻이 아니다.
+    match: 은행·상품·기간이 확인되고 같은 금리(종류가 불명이면 기본/최고 중 하나)가 있다.
+    differ: 같은 은행·상품·기간에서 공시 금리와 다르다.
+    uncertain: 상품 또는 기간을 확정하지 못했거나 같은 기간의 공시 옵션이 없다.
+    not_listed: 그 은행은 공시에 있지만 해당 상품을 찾지 못했다. AI가 틀렸다는 뜻이 아니다.
     no_disclosure: 공시에 그 은행이 없다(증권사, 신협, 새마을금고 등).
     no_bank: 답변에서 어느 은행의 금리인지 짚지 못했다.
     out_of_scope: 파킹통장처럼 이 공시가 다루지 않는 상품이다.
@@ -86,24 +88,30 @@ def check(claim, rows):
     bank_rows = rows.get(claim["bank_key"])
     if not bank_rows:
         return {"verdict": "no_disclosure"}
-    named = _named(claim.get("text", ""), bank_rows)
-    cand = named or bank_rows
-    if not named and claim.get("product"):
-        cand = [r for r in cand if r["product"] == claim["product"]] or cand
-    # 기간을 밝혔으면 그 기간에서만, 안 밝혔으면 모든 기간에서 같은 수치를 찾는다.
-    if claim.get("months"):
-        cand = [r for r in cand if r["months"] == claim["months"]] or cand
+    context = claim.get("context") or claim.get("text", "")
+    named = _named(context, bank_rows)
+    if claim.get("product"):
+        named = [r for r in named if r["product"] == claim["product"]]
+    if len({(r["product"], r["name_key"]) for r in named}) > 1:
+        return {"verdict": "uncertain", "reason": "multiple_products"}
+    if not named:
+        # 은행 전체에서 같은 수치가 나와도 주장한 상품의 검증 성공은 아니다.
+        candidates = [r for r in bank_rows if not claim.get("product") or r["product"] == claim["product"]]
+        if claim.get("months"):
+            candidates = [r for r in candidates if r["months"] == claim["months"]]
+        best = _nearest(claim, candidates)
+        if best and abs(best["diff"]) <= TOLERANCE:
+            return {**best, "verdict": "uncertain", "reason": "product_unconfirmed", "named_product": False}
+        return {"verdict": "not_listed"}
+    if not claim.get("months"):
+        return {"verdict": "uncertain", "reason": "term_unconfirmed", "named_product": True,
+                "product_name": named[0]["name"]}
+    cand = [r for r in named if r["months"] == claim["months"]]
+    if not cand:
+        return {"verdict": "uncertain", "reason": "term_not_listed", "named_product": True}
     best = _nearest(claim, cand)
     if best is None:
-        return {"verdict": "not_listed"}
-    if abs(best["diff"]) <= TOLERANCE:
-        best["verdict"] = "match"
-    elif named:
-        # 다르다고 말할 때는 기간을 안 밝힌 주장을 12개월 금리와 견준다. 금리 비교 글의 기본이 12개월이다.
-        if not claim.get("months"):
-            best = _nearest(claim, [r for r in cand if r["months"] == 12]) or best
-        best["verdict"] = "differ"
-    else:
-        return {"verdict": "not_listed"}
-    best["named_product"] = bool(named)
+        return {"verdict": "uncertain", "reason": "rate_unavailable", "named_product": True}
+    best["verdict"] = "match" if abs(best["diff"]) <= TOLERANCE else "differ"
+    best["named_product"] = True
     return best

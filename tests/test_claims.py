@@ -44,6 +44,39 @@ class Extract(unittest.TestCase):
         self.assertEqual((c.product, c.months), ("deposit", 12))
 
 
+    def test_real_three_bank_regression_and_term_scope(self):
+        text = ("- **1금융권:** 전북은행 JB 다이렉트예금통장 12개월 3.98%가 최고 수준으로 소개됐고, "
+                "Sh수협 헤이(Hey)정기예금 3.96%, SC제일 e-그린세이브예금 3.95%가 뒤를 잇습니다")
+        rows = claims.extract(text, NAMES + ["Sh수협은행", "수협은행"])
+        self.assertEqual([(r.bank_key, r.rate, r.months) for r in rows],
+                         [("전북은행", 3.98, 12), ("수협은행", 3.96, None),
+                          ("한국스탠다드차타드은행", 3.95, None)])
+        self.assertNotIn("JB 다이렉트", rows[1].context)
+        self.assertNotIn("헤이", rows[2].context)
+
+    def test_case_insensitive_alias_and_full_name(self):
+        rows = claims.extract("sH수협은행 예금 6개월 3.4%, SC제일 예금 12개월 4.0%", ["수협은행", "SC제일은행"])
+        self.assertEqual([(r.bank_key, r.months) for r in rows],
+                         [("수협은행", 6), ("한국스탠다드차타드은행", 12)])
+
+    def test_unrecognized_bank_is_not_inherited(self):
+        rows = claims.extract("전북은행 예금 12개월 3.2%, 가상은행 적금 6개월 4.1%", NAMES)
+        self.assertEqual([(r.bank, r.product, r.months) for r in rows],
+                         [("전북은행", "deposit", 12), (None, "saving", 6)])
+
+    def test_each_bank_has_own_product_and_term(self):
+        rows = claims.extract("전북은행 예금 12개월 3.2%, 카카오뱅크 적금 6개월 4.1%", NAMES)
+        self.assertEqual([(r.product, r.months) for r in rows], [("deposit", 12), ("saving", 6)])
+
+    def test_multiple_terms_are_not_assigned_first_term(self):
+        rows = claims.extract("SC제일은행 시험예금 6개월 3.5%, 12개월 4.05%", NAMES)
+        self.assertEqual([r.months for r in rows], [None, None])
+
+    def test_kind_does_not_leak_from_previous_rate(self):
+        rows = claims.extract("전북은행 시험예금 최고 4.2%, 기본 3.5%", NAMES)
+        self.assertEqual([r.kind for r in rows], ["max", "base"])
+
+
 class Match(unittest.TestCase):
     # 금감원 응답의 모양을 본뜬 시험용 값. 실제 공시 금리가 아니다.
     FILES = [{"endpoint": "depositProductsSearch", "group": "020000",
@@ -81,9 +114,28 @@ class Match(unittest.TestCase):
         r = match.check(self.claim(rate=4.4, text="SC제일은행 첫거래우대예금은 최고 연 4.40%입니다"), self.rows)
         self.assertEqual(r["verdict"], "not_listed")
 
-    def test_unnamed_product_matches_any_rate_of_the_bank(self):
+    def test_unnamed_product_same_rate_is_not_a_verified_match(self):
         r = match.check(self.claim(text="SC제일은행이 연 4.25%로 가장 높았습니다"), self.rows)
-        self.assertEqual(r["verdict"], "match")
+        self.assertEqual((r["verdict"], r["reason"]), ("uncertain", "product_unconfirmed"))
+
+    def test_missing_term_is_not_assumed_to_be_twelve_months(self):
+        for rate in (4.25, 4.40):
+            r = match.check(self.claim(rate=rate, months=None), self.rows)
+            self.assertEqual((r["verdict"], r["reason"]), ("uncertain", "term_unconfirmed"))
+
+    def test_explicit_term_not_listed_never_falls_back(self):
+        r = match.check(self.claim(months=24), self.rows)
+        self.assertEqual((r["verdict"], r["reason"]), ("uncertain", "term_not_listed"))
+
+    def test_named_match_does_not_use_another_bank_context(self):
+        r = match.check(self.claim(text="SC제일은행 시험예금은 4.25%", context="SC제일은행 다른예금 4.25%"), self.rows)
+        self.assertEqual((r["verdict"], r["reason"]), ("uncertain", "product_unconfirmed"))
+
+    def test_different_products_in_same_span_are_not_collapsed(self):
+        a = self.rows[norm("SC제일은행")][0]
+        self.rows[norm("SC제일은행")].append({**a, "name": "별도예금", "name_key": "별도예금"})
+        r = match.check(self.claim(text="SC제일은행 시험예금과 별도예금은 12개월 최고 4.25%"), self.rows)
+        self.assertEqual((r["verdict"], r["reason"]), ("uncertain", "multiple_products"))
 
     def test_unknown_bank_missing_bank_and_parking(self):
         self.assertEqual(match.check(self.claim(bank_key=norm("하나증권")), self.rows)["verdict"], "no_disclosure")
