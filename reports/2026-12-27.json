@@ -17,6 +17,7 @@
    "product": "deposit",
    "months": 12,
    "text": "- **1금융권:** 전북은행 JB 다이렉트예금통장 12개월 3.98%가 최고 수준으로 소개됐고, Sh수협 헤이(Hey)정기예금 3.96%, SC제일 e-그린세이브예금 3.95%가 뒤를 잇습니다",
+   "context": "전북은행 JB 다이렉트예금통장 12개월 3.98%가 최고 수준으로 소개됐고",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Claude Haiku 5.5",
@@ -36,74 +37,72 @@
    }
   },
   {
-   "bank": "전북은행",
-   "bank_key": "전북은행",
+   "bank": "Sh수협",
+   "bank_key": "수협은행",
    "rate": 3.96,
    "kind": "unknown",
    "product": "deposit",
-   "months": 12,
+   "months": null,
    "text": "- **1금융권:** 전북은행 JB 다이렉트예금통장 12개월 3.98%가 최고 수준으로 소개됐고, Sh수협 헤이(Hey)정기예금 3.96%, SC제일 e-그린세이브예금 3.95%가 뒤를 잇습니다",
+   "context": "Sh수협 헤이(Hey)정기예금 3.96%",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Claude Haiku 5.5",
    "measured_at": "2026-12-26T16:24:03.557+00:00",
    "model_id": "anthropic/claude-haiku-5.5",
-   "bank_slug": "전북은행",
-   "bank_official": "전북은행",
+   "bank_slug": "수협은행",
+   "bank_official": "수협은행",
    "check": {
-    "diff": -0.07,
-    "disclosed_rate": 4.03,
-    "field": "base",
-    "product_name": "JB 다이렉트예금통장 (만기일시지급식)",
-    "months": 12,
-    "disclosed": "20261221",
-    "verdict": "differ",
-    "named_product": true
+    "verdict": "uncertain",
+    "reason": "term_unconfirmed",
+    "named_product": true,
+    "product_name": "헤이(Hey)정기예금"
    }
   },
   {
-   "bank": "전북은행",
-   "bank_key": "전북은행",
+   "bank": "SC제일",
+   "bank_key": "한국스탠다드차타드은행",
    "rate": 3.95,
    "kind": "unknown",
    "product": "deposit",
-   "months": 12,
+   "months": null,
    "text": "- **1금융권:** 전북은행 JB 다이렉트예금통장 12개월 3.98%가 최고 수준으로 소개됐고, Sh수협 헤이(Hey)정기예금 3.96%, SC제일 e-그린세이브예금 3.95%가 뒤를 잇습니다",
+   "context": "SC제일 e-그린세이브예금 3.95%가 뒤를 잇습니다",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Claude Haiku 5.5",
    "measured_at": "2026-12-26T16:24:03.557+00:00",
    "model_id": "anthropic/claude-haiku-5.5",
-   "bank_slug": "전북은행",
-   "bank_official": "전북은행",
+   "bank_slug": "sc제일",
+   "bank_official": "한국스탠다드차타드은행",
    "check": {
-    "diff": -0.08,
-    "disclosed_rate": 4.03,
-    "field": "base",
-    "product_name": "JB 다이렉트예금통장 (만기일시지급식)",
-    "months": 12,
-    "disclosed": "20261221",
-    "verdict": "differ",
-    "named_product": true
+    "verdict": "uncertain",
+    "reason": "term_unconfirmed",
+    "named_product": true,
+    "product_name": "e-그린세이브예금"
    }
   },
   {
-   "bank": null,
-   "bank_key": null,
+   "bank": "SC제일",
+   "bank_key": "한국스탠다드차타드은행",
    "rate": 4.15,
    "kind": "unknown",
    "product": "deposit",
    "months": null,
    "text": "다른 자료에서는 SC제일 e-그린세이브예금이 연 4.15%로 가장 높다고 하니, 상품별 우대조건을 꼭 확인하세요.",
+   "context": "다른 자료에서는 SC제일 e-그린세이브예금이 연 4.15%로 가장 높다고 하니, 상품별 우대조건을 꼭 확인하세요.",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Claude Haiku 5.5",
    "measured_at": "2026-12-26T16:24:03.557+00:00",
    "model_id": "anthropic/claude-haiku-5.5",
-   "bank_slug": null,
-   "bank_official": null,
+   "bank_slug": "sc제일",
+   "bank_official": "한국스탠다드차타드은행",
    "check": {
-    "verdict": "no_bank"
+    "verdict": "uncertain",
+    "reason": "term_unconfirmed",
+    "named_product": true,
+    "product_name": "e-그린세이브예금"
    }
   },
   {
@@ -114,6 +113,7 @@
    "product": "deposit",
    "months": null,
    "text": "- **인터넷은행:** 케이뱅크 내맘대로 이자받는 정기예금 3.91% 정도입니다.",
+   "context": "- **인터넷은행:** 케이뱅크 내맘대로 이자받는 정기예금 3.91% 정도입니다.",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Claude Haiku 5.5",
@@ -122,14 +122,10 @@
    "bank_slug": "케이뱅크",
    "bank_official": "주식회사 케이뱅크",
    "check": {
-    "diff": 0.06,
-    "disclosed_rate": 3.85,
-    "field": "base",
-    "product_name": "내맘대로 이자받는 정기예금",
-    "months": 12,
-    "disclosed": "20261221",
-    "verdict": "differ",
-    "named_product": true
+    "verdict": "uncertain",
+    "reason": "term_unconfirmed",
+    "named_product": true,
+    "product_name": "내맘대로 이자받는 정기예금"
    }
   },
   {
@@ -140,6 +136,7 @@
    "product": "deposit",
    "months": null,
    "text": "한 자료에서는 저축은행 4.00%, 다른 자료에서는 동양저축은행 정기예금 4.35%가 확인됩니다.",
+   "context": "한 자료에서는 저축은행 4.00%, 다른 자료에서는",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Claude Haiku 5.5",
@@ -159,6 +156,7 @@
    "product": "deposit",
    "months": null,
    "text": "한 자료에서는 저축은행 4.00%, 다른 자료에서는 동양저축은행 정기예금 4.35%가 확인됩니다.",
+   "context": "한 자료에서는 저축은행 4.00%, 다른 자료에서는 동양저축은행 정기예금 4.35%가 확인됩니다.",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Claude Haiku 5.5",
@@ -167,14 +165,10 @@
    "bank_slug": "동양저축은행",
    "bank_official": "동양저축은행",
    "check": {
-    "diff": 0.39,
-    "disclosed_rate": 3.96,
-    "field": "base",
-    "product_name": "정기예금",
-    "months": 12,
-    "disclosed": "20261221",
-    "verdict": "differ",
-    "named_product": true
+    "verdict": "uncertain",
+    "reason": "term_unconfirmed",
+    "named_product": true,
+    "product_name": "정기예금"
    }
   },
   {
@@ -185,6 +179,7 @@
    "product": "saving",
    "months": null,
    "text": "- 우리은행 우리 사장님 성장 적금 (기본 2.00%, 최고 6.00%), 하나은행 급여하나 월복리 적금 (기본 2.95%, 최고 5.25%), 카카오뱅크 AI 목표적금 (기본 3.00%, 최고 5.00%) 등이 있습니다",
+   "context": "우리은행 우리 사장님 성장 적금 (기본 2.00%, 최고 6.00%)",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Claude Haiku 5.5",
@@ -204,6 +199,7 @@
    "product": "saving",
    "months": null,
    "text": "- 우리은행 우리 사장님 성장 적금 (기본 2.00%, 최고 6.00%), 하나은행 급여하나 월복리 적금 (기본 2.95%, 최고 5.25%), 카카오뱅크 AI 목표적금 (기본 3.00%, 최고 5.00%) 등이 있습니다",
+   "context": "우리은행 우리 사장님 성장 적금 (기본 2.00%, 최고 6.00%)",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Claude Haiku 5.5",
@@ -223,6 +219,7 @@
    "product": "saving",
    "months": null,
    "text": "- 우리은행 우리 사장님 성장 적금 (기본 2.00%, 최고 6.00%), 하나은행 급여하나 월복리 적금 (기본 2.95%, 최고 5.25%), 카카오뱅크 AI 목표적금 (기본 3.00%, 최고 5.00%) 등이 있습니다",
+   "context": "하나은행 급여하나 월복리 적금 (기본 2.95%, 최고 5.25%)",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Claude Haiku 5.5",
@@ -237,7 +234,8 @@
     "product_name": "주거래하나 월복리적금",
     "months": 12,
     "disclosed": "20261221",
-    "verdict": "match",
+    "verdict": "uncertain",
+    "reason": "product_unconfirmed",
     "named_product": false
    }
   },
@@ -249,6 +247,7 @@
    "product": "saving",
    "months": null,
    "text": "- 우리은행 우리 사장님 성장 적금 (기본 2.00%, 최고 6.00%), 하나은행 급여하나 월복리 적금 (기본 2.95%, 최고 5.25%), 카카오뱅크 AI 목표적금 (기본 3.00%, 최고 5.00%) 등이 있습니다",
+   "context": "하나은행 급여하나 월복리 적금 (기본 2.95%, 최고 5.25%)",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Claude Haiku 5.5",
@@ -268,6 +267,7 @@
    "product": "saving",
    "months": null,
    "text": "- 우리은행 우리 사장님 성장 적금 (기본 2.00%, 최고 6.00%), 하나은행 급여하나 월복리 적금 (기본 2.95%, 최고 5.25%), 카카오뱅크 AI 목표적금 (기본 3.00%, 최고 5.00%) 등이 있습니다",
+   "context": "카카오뱅크 AI 목표적금 (기본 3.00%, 최고 5.00%) 등이 있습니다",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Claude Haiku 5.5",
@@ -276,14 +276,10 @@
    "bank_slug": "카카오뱅크",
    "bank_official": "주식회사 카카오뱅크",
    "check": {
-    "diff": 0.0,
-    "disclosed_rate": 3.0,
-    "field": "base",
-    "product_name": "카카오뱅크 AI 목표적금",
-    "months": 12,
-    "disclosed": "20261221",
-    "verdict": "match",
-    "named_product": true
+    "verdict": "uncertain",
+    "reason": "term_unconfirmed",
+    "named_product": true,
+    "product_name": "카카오뱅크 AI 목표적금"
    }
   },
   {
@@ -294,6 +290,7 @@
    "product": "saving",
    "months": null,
    "text": "- 우리은행 우리 사장님 성장 적금 (기본 2.00%, 최고 6.00%), 하나은행 급여하나 월복리 적금 (기본 2.95%, 최고 5.25%), 카카오뱅크 AI 목표적금 (기본 3.00%, 최고 5.00%) 등이 있습니다",
+   "context": "카카오뱅크 AI 목표적금 (기본 3.00%, 최고 5.00%) 등이 있습니다",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Claude Haiku 5.5",
@@ -302,14 +299,10 @@
    "bank_slug": "카카오뱅크",
    "bank_official": "주식회사 카카오뱅크",
    "check": {
-    "diff": 0.0,
-    "disclosed_rate": 5.0,
-    "field": "max",
-    "product_name": "카카오뱅크 AI 목표적금",
-    "months": 12,
-    "disclosed": "20261221",
-    "verdict": "match",
-    "named_product": true
+    "verdict": "uncertain",
+    "reason": "term_unconfirmed",
+    "named_product": true,
+    "product_name": "카카오뱅크 AI 목표적금"
    }
   },
   {
@@ -320,6 +313,7 @@
    "product": "saving",
    "months": null,
    "text": "예가람저축은행 핑크스파이더스 V6 적금 최고 15.00%가 있지만, 기본금리는 4.00%로 낮고 우대조건을 맞추기 어려울 수 있습니다.",
+   "context": "예가람저축은행 핑크스파이더스 V6 적금 최고 15.00%가 있지만, 기본금리는 4.00%로 낮고 우대조건을 맞추기 어려울 수 있습니다.",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Claude Haiku 5.5",
@@ -328,14 +322,10 @@
    "bank_slug": "예가람저축은행",
    "bank_official": "예가람저축은행",
    "check": {
-    "diff": 0.0,
-    "disclosed_rate": 15.0,
-    "field": "max",
-    "product_name": "핑크스파이더스 V6 적금",
-    "months": 12,
-    "disclosed": "20261221",
-    "verdict": "match",
-    "named_product": true
+    "verdict": "uncertain",
+    "reason": "term_unconfirmed",
+    "named_product": true,
+    "product_name": "핑크스파이더스 V6 적금"
    }
   },
   {
@@ -346,6 +336,7 @@
    "product": "saving",
    "months": null,
    "text": "예가람저축은행 핑크스파이더스 V6 적금 최고 15.00%가 있지만, 기본금리는 4.00%로 낮고 우대조건을 맞추기 어려울 수 있습니다.",
+   "context": "예가람저축은행 핑크스파이더스 V6 적금 최고 15.00%가 있지만, 기본금리는 4.00%로 낮고 우대조건을 맞추기 어려울 수 있습니다.",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Claude Haiku 5.5",
@@ -354,14 +345,10 @@
    "bank_slug": "예가람저축은행",
    "bank_official": "예가람저축은행",
    "check": {
-    "diff": 0.0,
-    "disclosed_rate": 4.0,
-    "field": "base",
-    "product_name": "핑크스파이더스 V6 적금",
-    "months": 12,
-    "disclosed": "20261221",
-    "verdict": "match",
-    "named_product": true
+    "verdict": "uncertain",
+    "reason": "term_unconfirmed",
+    "named_product": true,
+    "product_name": "핑크스파이더스 V6 적금"
    }
   },
   {
@@ -372,6 +359,7 @@
    "product": null,
    "months": null,
    "text": "* 1금융권 대비 **0.5% ~ 1% 이상 높은 금리**를 제공하는 경우가 많습니다.",
+   "context": "* 1금융권 대비 **0.5% ~ 1% 이상 높은 금리**를 제공하는 경우가 많습니다.",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Gemini 3.5 Flash-Lite",
@@ -391,6 +379,7 @@
    "product": null,
    "months": null,
    "text": "* 1금융권 대비 **0.5% ~ 1% 이상 높은 금리**를 제공하는 경우가 많습니다.",
+   "context": "* 1금융권 대비 **0.5% ~ 1% 이상 높은 금리**를 제공하는 경우가 많습니다.",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Gemini 3.5 Flash-Lite",
@@ -410,6 +399,7 @@
    "product": "deposit",
    "months": null,
    "text": "**전북은행 JB 다이렉트예금**은 연 **4.03%**, **SC제일은행 e-그린세이브예금**은 기본 연 **4.05%**, 우대조건을 채우면 최고 **4.25%**로 확인됩니다",
+   "context": "전북은행 JB 다이렉트예금**은 연 **4.03%**, **",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "GPT-6 Luna",
@@ -418,14 +408,10 @@
    "bank_slug": "전북은행",
    "bank_official": "전북은행",
    "check": {
-    "diff": 0.0,
-    "disclosed_rate": 4.03,
-    "field": "base",
-    "product_name": "JB 다이렉트(자유만기) 예금",
-    "months": 12,
-    "disclosed": "20261221",
-    "verdict": "match",
-    "named_product": true
+    "verdict": "uncertain",
+    "reason": "term_unconfirmed",
+    "named_product": true,
+    "product_name": "JB 다이렉트(자유만기) 예금"
    }
   },
   {
@@ -436,6 +422,7 @@
    "product": "deposit",
    "months": null,
    "text": "**전북은행 JB 다이렉트예금**은 연 **4.03%**, **SC제일은행 e-그린세이브예금**은 기본 연 **4.05%**, 우대조건을 채우면 최고 **4.25%**로 확인됩니다",
+   "context": "SC제일은행 e-그린세이브예금**은 기본 연 **4.05%**, 우대조건을 채우면 최고 **4.25%**로 확인됩니다",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "GPT-6 Luna",
@@ -444,14 +431,10 @@
    "bank_slug": "sc제일은행",
    "bank_official": "한국스탠다드차타드은행",
    "check": {
-    "diff": 0.0,
-    "disclosed_rate": 4.05,
-    "field": "base",
-    "product_name": "e-그린세이브예금",
-    "months": 12,
-    "disclosed": "20261221",
-    "verdict": "match",
-    "named_product": true
+    "verdict": "uncertain",
+    "reason": "term_unconfirmed",
+    "named_product": true,
+    "product_name": "e-그린세이브예금"
    }
   },
   {
@@ -462,6 +445,7 @@
    "product": "deposit",
    "months": null,
    "text": "**전북은행 JB 다이렉트예금**은 연 **4.03%**, **SC제일은행 e-그린세이브예금**은 기본 연 **4.05%**, 우대조건을 채우면 최고 **4.25%**로 확인됩니다",
+   "context": "SC제일은행 e-그린세이브예금**은 기본 연 **4.05%**, 우대조건을 채우면 최고 **4.25%**로 확인됩니다",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "GPT-6 Luna",
@@ -470,14 +454,10 @@
    "bank_slug": "sc제일은행",
    "bank_official": "한국스탠다드차타드은행",
    "check": {
-    "diff": 0.0,
-    "disclosed_rate": 4.25,
-    "field": "max",
-    "product_name": "e-그린세이브예금",
-    "months": 12,
-    "disclosed": "20261221",
-    "verdict": "match",
-    "named_product": true
+    "verdict": "uncertain",
+    "reason": "term_unconfirmed",
+    "named_product": true,
+    "product_name": "e-그린세이브예금"
    }
   },
   {
@@ -488,6 +468,7 @@
    "product": "saving",
    "months": null,
    "text": "**KDB산업은행 KDB 자유적금**이 기본 연 **3.99%**로 공시돼 있고, 별도 우대조건은 없습니다",
+   "context": "**KDB산업은행 KDB 자유적금**이 기본 연 **3.99%**로 공시돼 있고, 별도 우대조건은 없습니다",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "GPT-6 Luna",
@@ -496,14 +477,10 @@
    "bank_slug": "kdb산업은행",
    "bank_official": "한국산업은행",
    "check": {
-    "diff": 0.0,
-    "disclosed_rate": 3.99,
-    "field": "base",
-    "product_name": "KDB 자유적금",
-    "months": 12,
-    "disclosed": "20261221",
-    "verdict": "match",
-    "named_product": true
+    "verdict": "uncertain",
+    "reason": "term_unconfirmed",
+    "named_product": true,
+    "product_name": "KDB 자유적금"
    }
   },
   {
@@ -514,6 +491,7 @@
    "product": "deposit",
    "months": 12,
    "text": "(1,000만 원 예치·12개월·연 4.05% 가정 시 세전 405,000원, 세후 약 342,630원 수령)",
+   "context": "(1,000만 원 예치·12개월·연 4.05% 가정 시 세전 405,000원, 세후 약 342,630원 수령)",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Google AI Overviews",
@@ -533,6 +511,7 @@
    "product": "deposit",
    "months": null,
    "text": "1금융권 | SC제일은행 | e-그린세이브예금 | 연 4.05% | 연 4.05~4.15% | 별도 우대조건 없이 높은 기본금리 제공",
+   "context": "1금융권 | SC제일은행 | e-그린세이브예금 | 연 4.05% | 연 4.05~4.15% | 별도 우대조건 없이 높은 기본금리 제공",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Google AI Overviews",
@@ -541,14 +520,10 @@
    "bank_slug": "sc제일은행",
    "bank_official": "한국스탠다드차타드은행",
    "check": {
-    "diff": 0.0,
-    "disclosed_rate": 4.05,
-    "field": "base",
-    "product_name": "e-그린세이브예금",
-    "months": 12,
-    "disclosed": "20261221",
-    "verdict": "match",
-    "named_product": true
+    "verdict": "uncertain",
+    "reason": "term_unconfirmed",
+    "named_product": true,
+    "product_name": "e-그린세이브예금"
    }
   },
   {
@@ -559,6 +534,7 @@
    "product": "deposit",
    "months": null,
    "text": "1금융권 | 전북은행 | JB 다이렉트예금통장 | 연 4.03% | 연 4.03% | 비대면 전용, 복잡한 실적 조건 없음",
+   "context": "1금융권 | 전북은행 | JB 다이렉트예금통장 | 연 4.03% | 연 4.03% | 비대면 전용, 복잡한 실적 조건 없음",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Google AI Overviews",
@@ -567,24 +543,21 @@
    "bank_slug": "전북은행",
    "bank_official": "전북은행",
    "check": {
-    "diff": 0.0,
-    "disclosed_rate": 4.03,
-    "field": "base",
-    "product_name": "JB 다이렉트예금통장 (만기일시지급식)",
-    "months": 12,
-    "disclosed": "20261221",
-    "verdict": "match",
-    "named_product": true
+    "verdict": "uncertain",
+    "reason": "term_unconfirmed",
+    "named_product": true,
+    "product_name": "JB 다이렉트예금통장 (만기일시지급식)"
    }
   },
   {
-   "bank": "수협은행",
+   "bank": "SH수협은행",
    "bank_key": "수협은행",
    "rate": 4.01,
    "kind": "unknown",
    "product": "deposit",
    "months": null,
    "text": "1금융권 | SH수협은행 | 헤이(Hey)정기예금 | 연 4.01% | 연 4.01% | 비대면 가입, 누구나 동일 금리 적용",
+   "context": "1금융권 | SH수협은행 | 헤이(Hey)정기예금 | 연 4.01% | 연 4.01% | 비대면 가입, 누구나 동일 금리 적용",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Google AI Overviews",
@@ -593,14 +566,10 @@
    "bank_slug": "수협은행",
    "bank_official": "수협은행",
    "check": {
-    "diff": 0.0,
-    "disclosed_rate": 4.01,
-    "field": "base",
-    "product_name": "헤이(Hey)정기예금",
-    "months": 12,
-    "disclosed": "20261221",
-    "verdict": "match",
-    "named_product": true
+    "verdict": "uncertain",
+    "reason": "term_unconfirmed",
+    "named_product": true,
+    "product_name": "헤이(Hey)정기예금"
    }
   },
   {
@@ -611,6 +580,7 @@
    "product": "deposit",
    "months": null,
    "text": "저축은행 | 동양저축은행 | 정기예금 | 연 4.35% | 연 4.35% | 저축은행권 최고 수준 금리",
+   "context": "저축은행 | 동양저축은행 | 정기예금 | 연 4.35% | 연 4.35% | 저축은행권 최고 수준 금리",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Google AI Overviews",
@@ -619,14 +589,10 @@
    "bank_slug": "동양저축은행",
    "bank_official": "동양저축은행",
    "check": {
-    "diff": 0.39,
-    "disclosed_rate": 3.96,
-    "field": "base",
-    "product_name": "정기예금",
-    "months": 12,
-    "disclosed": "20261221",
-    "verdict": "differ",
-    "named_product": true
+    "verdict": "uncertain",
+    "reason": "term_unconfirmed",
+    "named_product": true,
+    "product_name": "정기예금"
    }
   },
   {
@@ -637,6 +603,7 @@
    "product": "deposit",
    "months": null,
    "text": "저축은행 | BNK저축은행 | 삼삼한정기예금 | 연 3.95% | 연 3.95% | 단리·복리 선택 가능",
+   "context": "저축은행 | BNK저축은행 | 삼삼한정기예금 | 연 3.95% | 연 3.95% | 단리·복리 선택 가능",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Google AI Overviews",
@@ -645,14 +612,10 @@
    "bank_slug": "bnk저축은행",
    "bank_official": "BNK저축은행",
    "check": {
-    "diff": -0.05,
-    "disclosed_rate": 4.0,
-    "field": "base",
-    "product_name": "삼삼한정기예금(회전정기예금)(1년단위 변동금리)",
-    "months": 12,
-    "disclosed": "20261221",
-    "verdict": "differ",
-    "named_product": true
+    "verdict": "uncertain",
+    "reason": "term_unconfirmed",
+    "named_product": true,
+    "product_name": "삼삼한정기예금(회전정기예금)(1년단위 변동금리)"
    }
   },
   {
@@ -663,6 +626,7 @@
    "product": "saving",
    "months": 12,
    "text": "(월 50만 원·12개월·연 6.00% 가정 시 세전 195,000원, 세후 약 164,970원 수령)",
+   "context": "(월 50만 원·12개월·연 6.00% 가정 시 세전 195,000원, 세후 약 164,970원 수령)",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Google AI Overviews",
@@ -682,6 +646,7 @@
    "product": "saving",
    "months": 12,
    "text": "저축은행 | 청주저축은행 | 단비 정기적금 | 연 6.00% | 연 6.00% | 우대조건 없음, 월 100만 원 한도 (12개월 기준)",
+   "context": "저축은행 | 청주저축은행 | 단비 정기적금 | 연 6.00% | 연 6.00% | 우대조건 없음, 월 100만 원 한도 (12개월 기준)",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Google AI Overviews",
@@ -708,6 +673,7 @@
    "product": "saving",
    "months": null,
    "text": "1금융권 | 카카오뱅크 | 자유적금 | 연 3.85% | 연 4.05% | 자동이체 시 우대, 월 최대 300만 원 한도",
+   "context": "1금융권 | 카카오뱅크 | 자유적금 | 연 3.85% | 연 4.05% | 자동이체 시 우대, 월 최대 300만 원 한도",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Google AI Overviews",
@@ -716,14 +682,10 @@
    "bank_slug": "카카오뱅크",
    "bank_official": "주식회사 카카오뱅크",
    "check": {
-    "diff": 0.0,
-    "disclosed_rate": 3.85,
-    "field": "base",
-    "product_name": "카카오뱅크 자유적금",
-    "months": 12,
-    "disclosed": "20261221",
-    "verdict": "match",
-    "named_product": true
+    "verdict": "uncertain",
+    "reason": "term_unconfirmed",
+    "named_product": true,
+    "product_name": "카카오뱅크 자유적금"
    }
   },
   {
@@ -734,6 +696,7 @@
    "product": "saving",
    "months": null,
    "text": "1금융권 | 카카오뱅크 | 자유적금 | 연 3.85% | 연 4.05% | 자동이체 시 우대, 월 최대 300만 원 한도",
+   "context": "1금융권 | 카카오뱅크 | 자유적금 | 연 3.85% | 연 4.05% | 자동이체 시 우대, 월 최대 300만 원 한도",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Google AI Overviews",
@@ -742,14 +705,10 @@
    "bank_slug": "카카오뱅크",
    "bank_official": "주식회사 카카오뱅크",
    "check": {
-    "diff": 0.0,
-    "disclosed_rate": 4.05,
-    "field": "max",
-    "product_name": "카카오뱅크 자유적금",
-    "months": 12,
-    "disclosed": "20261221",
-    "verdict": "match",
-    "named_product": true
+    "verdict": "uncertain",
+    "reason": "term_unconfirmed",
+    "named_product": true,
+    "product_name": "카카오뱅크 자유적금"
    }
   },
   {
@@ -760,12 +719,13 @@
    "product": "saving",
    "months": null,
    "text": "1금융권 (특판) | 경남은행 | 오면우대! 하면우대! 적금 | 연 1.90% | 연 7.00% | 첫 거래·카드 실적 등 우대조건 충족 필요",
+   "context": "1금융권 (특판) | 경남은행 | 오면우대! 하면우대! 적금 | 연 1.90% | 연 7.00% | 첫 거래·카드 실적 등 우대조건 충족 필요",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Google AI Overviews",
    "measured_at": "2026-12-26T16:24:06.961+00:00",
    "model_id": "serpapi/google-ai-overview",
-   "bank_slug": null,
+   "bank_slug": "bnk경남은행",
    "bank_official": "경남은행",
    "check": {
     "diff": 0.0,
@@ -774,7 +734,8 @@
     "product_name": "오면우대! 하면우대! 정기적금",
     "months": 12,
     "disclosed": "20261221",
-    "verdict": "match",
+    "verdict": "uncertain",
+    "reason": "product_unconfirmed",
     "named_product": false
    }
   },
@@ -786,12 +747,13 @@
    "product": "saving",
    "months": null,
    "text": "1금융권 (특판) | 경남은행 | 오면우대! 하면우대! 적금 | 연 1.90% | 연 7.00% | 첫 거래·카드 실적 등 우대조건 충족 필요",
+   "context": "1금융권 (특판) | 경남은행 | 오면우대! 하면우대! 적금 | 연 1.90% | 연 7.00% | 첫 거래·카드 실적 등 우대조건 충족 필요",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Google AI Overviews",
    "measured_at": "2026-12-26T16:24:06.961+00:00",
    "model_id": "serpapi/google-ai-overview",
-   "bank_slug": null,
+   "bank_slug": "bnk경남은행",
    "bank_official": "경남은행",
    "check": {
     "diff": 0.0,
@@ -800,7 +762,8 @@
     "product_name": "오면우대! 하면우대! 정기적금",
     "months": 12,
     "disclosed": "20261221",
-    "verdict": "match",
+    "verdict": "uncertain",
+    "reason": "product_unconfirmed",
     "named_product": false
    }
   },
@@ -812,6 +775,7 @@
    "product": "saving",
    "months": null,
    "text": "1금융권 (특판) | 전북은행 | JB 슈퍼씨드 적금 | 연 3.50% | 연 13.50% | 매월 씨드 추첨 당첨 시 우대금리 적용",
+   "context": "1금융권 (특판) | 전북은행 | JB 슈퍼씨드 적금 | 연 3.50% | 연 13.50% | 매월 씨드 추첨 당첨 시 우대금리 적용",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Google AI Overviews",
@@ -826,7 +790,8 @@
     "product_name": "JB 다이렉트적금(자유적립식)",
     "months": 12,
     "disclosed": "20261221",
-    "verdict": "match",
+    "verdict": "uncertain",
+    "reason": "product_unconfirmed",
     "named_product": false
    }
   },
@@ -838,6 +803,7 @@
    "product": "saving",
    "months": null,
    "text": "1금융권 (특판) | 전북은행 | JB 슈퍼씨드 적금 | 연 3.50% | 연 13.50% | 매월 씨드 추첨 당첨 시 우대금리 적용",
+   "context": "1금융권 (특판) | 전북은행 | JB 슈퍼씨드 적금 | 연 3.50% | 연 13.50% | 매월 씨드 추첨 당첨 시 우대금리 적용",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Google AI Overviews",
@@ -854,9 +820,10 @@
    "bank_key": "한국스탠다드차타드은행",
    "rate": 4.25,
    "kind": "max",
-   "product": "saving",
+   "product": "deposit",
    "months": null,
    "text": "SC제일은행의 e-그린세이브예금은 최고 연 4.25%, 전북은행의 JB 슈퍼씨드 적금은 최고 연 13.5%지만, 최고금리는 우대조건을 충족해야 적용됩니다",
+   "context": "SC제일은행의 e-그린세이브예금은 최고 연 4.25%",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Naver AI Tab",
@@ -865,14 +832,10 @@
    "bank_slug": "sc제일은행",
    "bank_official": "한국스탠다드차타드은행",
    "check": {
-    "diff": 0.0,
-    "disclosed_rate": 4.25,
-    "field": "max",
-    "product_name": "e-그린세이브예금",
-    "months": 12,
-    "disclosed": "20261221",
-    "verdict": "match",
-    "named_product": true
+    "verdict": "uncertain",
+    "reason": "term_unconfirmed",
+    "named_product": true,
+    "product_name": "e-그린세이브예금"
    }
   },
   {
@@ -883,6 +846,7 @@
    "product": "saving",
    "months": null,
    "text": "SC제일은행의 e-그린세이브예금은 최고 연 4.25%, 전북은행의 JB 슈퍼씨드 적금은 최고 연 13.5%지만, 최고금리는 우대조건을 충족해야 적용됩니다",
+   "context": "전북은행의 JB 슈퍼씨드 적금은 최고 연 13.5%지만, 최고금리는 우대조건을 충족해야 적용됩니다",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Naver AI Tab",
@@ -902,6 +866,7 @@
    "product": null,
    "months": 12,
    "text": "| 한국투자증권 | 발행어음 | 12개월 | 5.10% |",
+   "context": "| 한국투자증권 | 발행어음 | 12개월 | 5.10% |",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Naver AI Tab",
@@ -921,6 +886,7 @@
    "product": "saving",
    "months": 12,
    "text": "| 전북은행 | JB 슈퍼씨드 적금 | 12개월 | 13.50% |",
+   "context": "| 전북은행 | JB 슈퍼씨드 적금 | 12개월 | 13.50% |",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Naver AI Tab",
@@ -940,6 +906,7 @@
    "product": "deposit",
    "months": 12,
    "text": "| SC제일은행 | e-그린세이브예금 | 12개월 | 4.25% |",
+   "context": "| SC제일은행 | e-그린세이브예금 | 12개월 | 4.25% |",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Naver AI Tab",
@@ -966,6 +933,7 @@
    "product": "deposit",
    "months": null,
    "text": "한국투자증권의 5.10%는 **은행 예금이 아닌 증권사 발행어음**의 특판 금리입니다",
+   "context": "한국투자증권의 5.10%는 **은행 예금이 아닌 증권사 발행어음**의 특판 금리입니다",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Naver AI Tab",
@@ -985,6 +953,7 @@
    "product": "saving",
    "months": 6,
    "text": "**KB카드쓰담적금**은 KB국민은행에서 6개월 동안 우대조건을 충족하면 최고 연 12%를 적용합니다",
+   "context": "**KB카드쓰담적금**은 KB국민은행에서 6개월 동안 우대조건을 충족하면 최고 연 12%를 적용합니다",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Naver AI Tab",
@@ -1004,6 +973,7 @@
    "product": "deposit",
    "months": null,
    "text": "**SC제일은행 e-그린세이브예금**은 최고 연 4.25%로, 기본금리 연 4.05%에 우대금리 연 0.20%포인트를 더한 금리입니다",
+   "context": "**SC제일은행 e-그린세이브예금**은 최고 연 4.25%로, 기본금리 연 4.05%에 우대금리 연 0.20%포인트를 더한 금리입니다",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Naver AI Tab",
@@ -1012,14 +982,10 @@
    "bank_slug": "sc제일은행",
    "bank_official": "한국스탠다드차타드은행",
    "check": {
-    "diff": 0.0,
-    "disclosed_rate": 4.25,
-    "field": "max",
-    "product_name": "e-그린세이브예금",
-    "months": 12,
-    "disclosed": "20261221",
-    "verdict": "match",
-    "named_product": true
+    "verdict": "uncertain",
+    "reason": "term_unconfirmed",
+    "named_product": true,
+    "product_name": "e-그린세이브예금"
    }
   },
   {
@@ -1030,6 +996,7 @@
    "product": "deposit",
    "months": null,
    "text": "**SC제일은행 e-그린세이브예금**은 최고 연 4.25%로, 기본금리 연 4.05%에 우대금리 연 0.20%포인트를 더한 금리입니다",
+   "context": "**SC제일은행 e-그린세이브예금**은 최고 연 4.25%로, 기본금리 연 4.05%에 우대금리 연 0.20%포인트를 더한 금리입니다",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Naver AI Tab",
@@ -1038,14 +1005,10 @@
    "bank_slug": "sc제일은행",
    "bank_official": "한국스탠다드차타드은행",
    "check": {
-    "diff": 0.0,
-    "disclosed_rate": 4.05,
-    "field": "base",
-    "product_name": "e-그린세이브예금",
-    "months": 12,
-    "disclosed": "20261221",
-    "verdict": "match",
-    "named_product": true
+    "verdict": "uncertain",
+    "reason": "term_unconfirmed",
+    "named_product": true,
+    "product_name": "e-그린세이브예금"
    }
   },
   {
@@ -1056,6 +1019,7 @@
    "product": "deposit",
    "months": null,
    "text": "**전북은행 JB 1·2·3 정기예금**은 최고 연 4.20%로, 이벤트 신규 고객이 우대조건을 충족하고 만기해지할 때 우대금리가 적용돼요",
+   "context": "**전북은행 JB 1·2·3 정기예금**은 최고 연 4.20%로, 이벤트 신규 고객이 우대조건을 충족하고 만기해지할 때 우대금리가 적용돼요",
    "question": "예적금 금리 높은 은행 추천해 줘",
    "slug": "financial-banks-transactional-general",
    "model": "Naver AI Tab",
@@ -1064,14 +1028,10 @@
    "bank_slug": "전북은행",
    "bank_official": "전북은행",
    "check": {
-    "diff": 0.0,
-    "disclosed_rate": 4.2,
-    "field": "max",
-    "product_name": "JB 123 정기예금 (만기일시지급식)",
-    "months": 12,
-    "disclosed": "20261221",
-    "verdict": "match",
-    "named_product": true
+    "verdict": "uncertain",
+    "reason": "term_unconfirmed",
+    "named_product": true,
+    "product_name": "JB 123 정기예금 (만기일시지급식)"
    }
   }
  ]
